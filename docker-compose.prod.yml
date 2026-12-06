@@ -1,0 +1,68 @@
+# Produksi KOMITS 2025 di VPS (dipakai oleh GitHub Actions, lihat docs/deploy-vps.md).
+#
+# Image aplikasi dibangun di GitHub Actions dan diambil dari GHCR, tidak dibangun di server.
+# File ini disalin otomatis ke /opt/komits2025 setiap deploy.
+# Konfigurasi dari /opt/komits2025/.env (dibuat oleh deploy/setup-vps.sh).
+
+services:
+  app:
+    image: ${APP_IMAGE:-ghcr.io/fikriauliaa/komits2025:latest}
+    ports:
+      - '80:3000'
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      S3_ENDPOINT: http://storage:8333
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    # Hanya bisa diakses dari server itu sendiri (untuk seed lewat SSH tunnel), tidak dari internet.
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  storage:
+    image: chrislusf/seaweedfs:latest
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -master.volumeSizeLimitMB=1024
+    ports:
+      - '127.0.0.1:8333:8333'
+    volumes:
+      - storagedata:/data
+      - ./seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+    restart: unless-stopped
+
+  storage-init:
+    image: chrislusf/seaweedfs:latest
+    depends_on:
+      - storage
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        for i in $$(seq 1 30); do
+          echo "s3.bucket.list" | weed shell -master=storage:9333 >/dev/null 2>&1 && break
+          sleep 2
+        done
+        echo "s3.bucket.create -name ${S3_BUCKET}" | weed shell -master=storage:9333
+        echo "bucket siap"
+
+volumes:
+  pgdata:
+  storagedata:

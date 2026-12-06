@@ -4,6 +4,7 @@ Website Komunitas Orang Tua Mahasiswa ITS Angkatan 2025.
 Next.js 16 (App Router) + Payload CMS 3 + PostgreSQL, dalam satu aplikasi. Panel admin di `/admin`.
 
 - Panduan untuk pengurus (non-teknis): [docs/panduan-admin.md](docs/panduan-admin.md)
+- Deploy otomatis ke VPS (GitHub Actions): [docs/deploy-vps.md](docs/deploy-vps.md)
 - Brief dan mockup: [docs/komits-brief/](docs/komits-brief/)
 
 ## Isi
@@ -117,6 +118,10 @@ Aplikasi tidak memakai fitur khusus Vercel (Edge Config, KV, Cron, Blob), jadi b
 
 ## Deploy ke server sendiri (VPS / server KOMITS)
 
+**Cara utama: deploy otomatis lewat GitHub Actions**, lihat [docs/deploy-vps.md](docs/deploy-vps.md)
+(`.github/workflows/deploy.yml`, `docker-compose.prod.yml`, `deploy/`). Bagian di bawah ini adalah cara
+manual (build di server) bila tidak memakai GitHub Actions.
+
 Butuh server Linux dengan Docker. **Shared hosting PHP (cPanel tanpa Node.js) tidak bisa dipakai.**
 
 1. Salin repo ke server, lalu buat `.env` dari `.env.example`:
@@ -169,6 +174,8 @@ src/
   migrations/          migrasi database
 scripts/               seed.ts, import-legacy.ts
 docker/                konfigurasi storage lokal
+deploy/                setup-vps.sh (persiapan VPS), seed-vps.sh (isi data awal ke VPS)
+.github/workflows/     deploy.yml (CI/CD ke VPS)
 ```
 
 ## Catatan
