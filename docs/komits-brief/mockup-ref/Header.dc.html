@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Header KOMITS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="font-family:'Source Sans 3',sans-serif;color:#1F2937;width:100%;background:#FFFFFF">
+<div style="max-width:1140px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px">
+<a href="Beranda.dc.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#003A79">
+<img src="./komits-logo.png" alt="Logo KOMITS 2025" width="52" height="52" style="width:52px;height:52px;display:block">
+<span style="line-height:1.15"><span style="display:block;font-weight:700;font-size:20px">KOMITS 2025</span><span style="font-size:14px;color:#5B6472">Kepedulian OTM ITS</span></span>
+</a>
+</div>
+<nav aria-label="Menu utama" style="background:#003A79">
+<div style="max-width:1140px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;align-items:stretch;justify-content:space-between">
+<div style="display:flex;flex-wrap:wrap">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="5">
+<sc-if value="{{l.on}}" hint-placeholder-val="{{ false }}"><a href="{{l.href}}" aria-current="page" style="display:block;padding:14px 16px;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px;background:#002B5C;box-shadow:inset 0 -3px 0 #E6B120">{{l.label}}</a></sc-if>
+<sc-if value="{{l.off}}" hint-placeholder-val="{{ true }}"><a href="{{l.href}}" style="display:block;padding:14px 16px;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:15px">{{l.label}}</a></sc-if>
+</sc-for>
+</div>
+<a href="Laporan.dc.html" style="align-self:center;margin:6px 0;padding:8px 18px;background:#E6B120;color:#002B5C;text-decoration:none;font-weight:700;font-size:15px;border-radius:3px">Donasi</a>
+</div>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["beranda","tentang","laporan","penerima","usaha"],"default":"beranda"},"$preview":{"width":1440,"height":124}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'beranda';
+    const items = [
+      ['beranda', 'Beranda', 'Beranda.dc.html'],
+      ['tentang', 'Tentang Kami', 'Tentang.dc.html'],
+      ['laporan', 'Laporan Donasi', 'Laporan.dc.html'],
+      ['penerima', 'Penerima Bantuan', 'Penerima.dc.html'],
+      ['usaha', 'Usaha OTM', 'Usaha.dc.html']
+    ];
+    return { links: items.map(([id, label, href]) => ({ label, href, on: id === active, off: id !== active })) };
+  }
+}
+</script>
+</body>
+</html>

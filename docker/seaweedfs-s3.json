@@ -1,0 +1,14 @@
+{
+  "identities": [
+    {
+      "name": "komits-local",
+      "credentials": [
+        {
+          "accessKey": "komits-local",
+          "secretKey": "komits-local-secret"
+        }
+      ],
+      "actions": ["Admin", "Read", "List", "Tagging", "Write"]
+    }
+  ]
+}

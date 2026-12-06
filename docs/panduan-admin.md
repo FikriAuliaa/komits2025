@@ -1,0 +1,162 @@
+# Panduan Admin Website KOMITS 2025
+
+Panduan ini untuk pengurus yang mengisi website. Tidak perlu keahlian teknis.
+Semua perubahan langsung tampil di website setelah Anda menekan tombol **Simpan**.
+
+---
+
+## 1. Masuk ke panel admin
+
+1. Buka alamat website, lalu tambahkan `/admin` di belakangnya.
+   Contoh: `https://komits2025.org/admin`
+2. Isi **Email** dan **Kata sandi** Anda.
+3. Tekan **Masuk**.
+
+> **Pertama kali dipakai?** Saat belum ada akun sama sekali, halaman ini meminta Anda membuat akun.
+> Akun pertama otomatis menjadi **Admin**.
+
+**Lupa kata sandi?** Minta pengurus lain yang berperan Admin untuk menggantinya
+(lihat bagian 9, langkah 5).
+
+---
+
+## 2. Menambah laporan donasi
+
+Siapkan dulu file PDF laporan (pemasukan dan pengeluaran).
+
+1. Di menu kiri, pilih **Laporan Donasi**.
+2. Tekan tombol **Buat Baru** (kanan atas).
+3. Isi **Periode**, contoh: `April 2026`.
+4. Periksa **Tahun** dan **Tanggal unggah** (sudah terisi otomatis).
+5. Di **File pemasukan (PDF)**, tekan **Buat Baru**, pilih file PDF pemasukan dari komputer, lalu tekan **Simpan** di jendela kecil yang muncul.
+6. Lakukan hal yang sama di **File pengeluaran (PDF)**.
+7. Tekan **Simpan** (kanan atas).
+
+Kalau pemasukan dan pengeluaran ada dalam **satu file**, kosongkan langkah 5–6 dan
+unggah file itu di **File gabungan**.
+
+**Jangan lupa** perbarui angka dana terkumpul (bagian 3).
+
+---
+
+## 3. Mengubah angka dana terkumpul
+
+1. Di menu kiri, pilih **Ringkasan Dana**.
+2. Isi **Dana terkumpul** dengan angka saja, tanpa titik. Contoh: `4307500`.
+3. Pilih **Tanggal update terakhir**.
+4. Tekan **Simpan**.
+
+Angka ini tampil di Beranda dan halaman Laporan Donasi.
+
+---
+
+## 4. Menambah penerima bantuan
+
+1. Di menu kiri, pilih **Penerima Bantuan**.
+2. Tekan **Buat Baru**.
+3. Isi **Nama atau inisial**, pilih **Jenis bantuan**, dan pilih **Tanggal**.
+4. Isi **Keterangan** bila perlu, contoh: `Pinjaman sampai beasiswa cair`.
+5. Centang **Izin publikasi** **hanya jika** penerima sudah setuju namanya ditampilkan.
+   Tanpa centang, data tersimpan tetapi **tidak tampil** di website.
+6. Tekan **Simpan**.
+
+---
+
+## 5. Menambah usaha OTM
+
+Siapkan gambar flyer usaha (JPG atau PNG).
+
+1. Di menu kiri, pilih **Usaha OTM**.
+2. Tekan **Buat Baru**.
+3. Isi **Nama usaha** dan pilih **Kategori**.
+4. Isi **Deskripsi singkat** (apa yang dijual) dan **Catatan singkat** (lokasi atau info pengiriman).
+5. Isi **Nomor WhatsApp penjual** diawali `62`, tanpa spasi. Contoh: `6281234567890`.
+   Kosongkan jika tidak ada; tombol WhatsApp tidak akan tampil.
+6. Di **Flyer**, tekan **Buat Baru**, pilih gambar, lalu **Simpan**. Ulangi bila flyer lebih dari satu.
+7. (Opsional) Isi **Tayang sampai** jika iklan dibayar per bulan. Setelah tanggal itu, flyer hilang sendiri.
+8. Tekan **Simpan**.
+
+### Menyembunyikan usaha (tanpa menghapus)
+
+1. Buka **Usaha OTM**, lalu klik nama usahanya.
+2. Hilangkan centang **Aktif (tampil di website)**.
+3. Tekan **Simpan**.
+
+Untuk menampilkannya lagi, centang kembali **Aktif**.
+
+---
+
+## 6. Mengganti foto galeri kegiatan
+
+Beranda menampilkan **4 foto** dengan **Urutan** terkecil. Foto urutan terkecil tampil paling besar.
+
+**Menambah foto:**
+
+1. Di menu kiri, pilih **Galeri Kegiatan**.
+2. Tekan **Buat Baru**.
+3. Di **Foto**, tekan **Buat Baru**, pilih foto, lalu **Simpan**.
+4. Isi **Keterangan foto**, contoh: `Penyerahan laptop`. Isi **Tanggal kegiatan** bila ada.
+5. Isi **Urutan**: `1` untuk foto paling besar, lalu `2`, `3`, `4`.
+6. Tekan **Simpan**.
+
+**Mengganti foto lama:** buka fotonya, tekan tanda **×** pada foto, unggah foto baru, lalu **Simpan**.
+Atau hapus fotonya: centang di daftar, lalu tekan **Hapus**.
+
+---
+
+## 7. Mengganti foto utama dan tulisan di Beranda
+
+1. Di menu kiri, pilih **Beranda**.
+2. Ubah **Judul utama** atau **Kalimat di bawah judul** bila perlu.
+3. Di **Foto utama**, unggah foto kegiatan (sebaiknya foto mendatar).
+4. Tekan **Simpan**.
+
+---
+
+## 8. Mengubah rekening, QRIS, kontak, dan link Google Form
+
+Semua ada di satu tempat:
+
+1. Di menu kiri, pilih **Pengaturan Situs**.
+2. Ubah yang perlu:
+   - **Kontak resmi**: nomor WhatsApp (diawali `62`), email, akun Instagram (tanpa `@`).
+   - **Rekening donasi**: nama bank, nomor rekening (angka saja), atas nama.
+   - **Gambar QRIS**: unggah gambar QRIS dari bank.
+   - **Nomor konfirmasi donasi**: tekan **Tambah Nomor** untuk menambah orang; tekan ikon titik tiga lalu **Hapus** untuk menghapus.
+   - **Link Google Form pengajuan bantuan**: tempel link dari Google Form (diawali `https://`).
+   - **Biaya pasang flyer Usaha OTM per bulan**: contoh `Rp50.000`.
+3. Tekan **Simpan**.
+
+Perubahan langsung tampil di semua halaman.
+
+---
+
+## 9. Menambah pengurus yang boleh masuk admin (khusus Admin)
+
+1. Di menu kiri, pilih **Pengguna**.
+2. Tekan **Buat Baru**.
+3. Isi **Email**, **Kata sandi**, dan **Nama**.
+4. Pilih **Peran**:
+   - **Editor**: hanya mengubah isi website (disarankan untuk sebagian besar pengurus).
+   - **Admin**: semua akses, termasuk menambah dan menghapus pengguna.
+5. Tekan **Simpan**, lalu beri tahu email dan kata sandinya kepada orang tersebut.
+
+**Mengganti kata sandi orang lain:** buka **Pengguna**, klik namanya, tekan **Ubah Kata Sandi**,
+isi kata sandi baru, lalu **Simpan**.
+
+---
+
+## 10. Struktur pengurus dan halaman Tentang Kami
+
+- **Struktur Pengurus** (menu kiri): satu baris per jabatan. Di kolom **Nama**, tulis satu nama per baris.
+  **Urutan** menentukan posisi di tabel (angka kecil di atas).
+- **Tentang Kami** (menu kiri): latar belakang, visi, dan misi.
+
+---
+
+## Tips
+
+- Setelah menyimpan, buka website di tab lain dan muat ulang halaman untuk melihat hasilnya.
+- Muncul tulisan merah di bawah kolom? Bacalah pesannya. Biasanya ada kolom wajib yang belum diisi
+  atau format nomor yang salah.
+- Ragu menghapus? Untuk usaha, cukup matikan **Aktif**. Untuk penerima, hilangkan centang **Izin publikasi**.

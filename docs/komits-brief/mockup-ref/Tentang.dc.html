@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>KOMITS 2025 — Tentang kami</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#003A79}a:hover{color:#002B5C}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:12px;background:#E5E7EB;color:#4B5563;font:600 13px/1.4 'Source Sans 3',sans-serif}
+</style>
+</helmet>
+<div style="font-family:'Source Sans 3',sans-serif;color:#1F2937;font-size:16px;line-height:1.6">
+<dc-import name="Header" active="tentang" hint-size="100%,124px"></dc-import>
+
+<section style="background:#F2F7FC"><div style="max-width:1140px;margin:0 auto;padding:24px 24px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div>
+<nav aria-label="Breadcrumb" style="font-size:14px;color:#5B6472"><a href="Beranda.dc.html">Beranda</a> › Tentang Kami</nav>
+<h1 style="margin:4px 0 0;font-size:30px;font-weight:700;color:#003A79">Tentang Kami</h1>
+</div><svg aria-hidden="true" viewBox="0 0 200 120" style="width:190px;flex:none"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 52 L50 86 M50 86 L40 112 M50 86 L60 112 M50 60 L76 70 M50 60 L32 78" stroke="#D65347" stroke-width="11"></path><path d="M100 48 L100 84 M100 84 L90 112 M100 84 L110 112 M100 56 L76 70 M100 56 L124 70" stroke="#E6B120" stroke-width="11"></path><path d="M150 52 L150 86 M150 86 L140 112 M150 86 L160 112 M150 60 L124 70 M150 60 L168 78" stroke="#24976A" stroke-width="11"></path></g><circle cx="50" cy="36" r="12" fill="#D65347"></circle><circle cx="100" cy="31" r="12" fill="#E6B120"></circle><circle cx="150" cy="36" r="12" fill="#24976A"></circle><polygon points="100,0 104,10 114,10 106,16 109,26 100,20 91,26 94,16 86,10 96,10" fill="#E6B120" stroke="#003A79" stroke-width="2" stroke-linejoin="round" transform="translate(0 -2) scale(1)"></polygon></svg></div></section>
+
+<div style="max-width:1140px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<main style="flex:1 1 620px;min-width:0">
+<h2 id="latar" style="margin:0;padding-bottom:8px;border-bottom:1px solid #D9DEE5;font-size:20px;font-weight:700;color:#003A79">Latar belakang</h2>
+<p style="margin:12px 0 0">Mahasiswa baru ITS 2025 berjumlah lebih dari 6.500 orang dari berbagai daerah. Orang tua mereka membentuk grup WhatsApp, dan dari kegiatan sosial di grup itu lahirlah KOMITS 2025, kini dengan lebih dari 1.025 anggota dan dukungan resmi IKOMA ITS.</p>
+
+<h2 id="visi" style="margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid #D9DEE5;font-size:20px;font-weight:700;color:#003A79">Visi dan misi</h2>
+<p style="margin:12px 0 0;padding:14px 18px;background:#F3F5F8;border-left:0;font-size:18px"><strong>Visi:</strong> Membersamai mahasiswa ITS hingga meraih gelar sarjana, dengan dukungan penuh komunitas orang tua dan IKOMA.</p>
+<p style="margin:16px 0 4px;font-weight:700">Misi:</p>
+<ol style="margin:0;padding-left:22px">
+<li>Menyediakan bantuan finansial bagi mahasiswa yang membutuhkan.</li>
+<li>Mendukung sarana dan prasarana belajar.</li>
+<li>Membangun sinergi dengan IKOMA ITS untuk program berkelanjutan.</li>
+</ol>
+
+<h2 id="pengurus" style="margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid #D9DEE5;font-size:20px;font-weight:700;color:#003A79">Struktur pengurus</h2>
+<div style="overflow-x:auto;margin-top:12px">
+<table style="width:100%;min-width:480px;border-collapse:collapse;font-size:15px">
+<tbody>
+<sc-for list="{{org}}" as="o" hint-placeholder-count="8">
+<tr style="border-bottom:1px solid #EEF0F3;vertical-align:top"><th scope="row" style="text-align:left;padding:10px 12px;width:36%;font-weight:600;background:#F3F5F8">{{o.role}}</th><td style="padding:10px 12px;white-space:pre-line">{{o.names}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+<h2 id="kontak" style="margin:32px 0 0;padding-bottom:8px;border-bottom:1px solid #D9DEE5;font-size:20px;font-weight:700;color:#003A79">Kontak resmi</h2>
+<table style="margin-top:12px;border-collapse:collapse;font-size:15px">
+<tbody>
+<tr><th scope="row" style="text-align:left;padding:6px 24px 6px 0;font-weight:600">WhatsApp</th><td><a href="https://wa.me/6282336121525">0823-3612-1525</a></td></tr>
+<tr><th scope="row" style="text-align:left;padding:6px 24px 6px 0;font-weight:600">Email</th><td><a href="mailto:info@komits2025.org">info@komits2025.org</a></td></tr>
+<tr><th scope="row" style="text-align:left;padding:6px 24px 6px 0;font-weight:600">Instagram</th><td><a href="https://instagram.com/komits2025ig">@komits2025ig</a></td></tr>
+</tbody>
+</table>
+</main>
+
+<aside style="flex:0 1 320px;min-width:260px;display:flex;flex-direction:column;gap:24px">
+<nav aria-label="Di halaman ini" style="border:1px solid #D9DEE5">
+<h2 style="margin:0;padding:10px 16px;background:#003A79;color:#FFFFFF;font-size:16px;font-weight:700">Di halaman ini</h2>
+<a href="#latar" style="display:block;padding:10px 16px;border-bottom:1px solid #EEF0F3;text-decoration:none">Latar belakang</a>
+<a href="#visi" style="display:block;padding:10px 16px;border-bottom:1px solid #EEF0F3;text-decoration:none">Visi dan misi</a>
+<a href="#pengurus" style="display:block;padding:10px 16px;border-bottom:1px solid #EEF0F3;text-decoration:none">Struktur pengurus</a>
+<a href="#kontak" style="display:block;padding:10px 16px;text-decoration:none">Kontak resmi</a>
+</nav>
+<dc-import name="DonasiBox" hint-size="100%,420px"></dc-import>
+</aside>
+</div>
+
+<dc-import name="Footer" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      org: [
+        { role: 'Pengawas', names: 'Dr. Agus Widiarta, S.Sos, M.Si\nHenrikus Andi Budiyanto, S.T., M.M.' },
+        { role: 'Ketua Umum', names: 'Julita Paramitasari' },
+        { role: 'Ketua I', names: 'Ria Asrin' },
+        { role: 'Ketua II', names: 'Erna Rahmawati' },
+        { role: 'Sekretaris', names: 'Pramuri Harumdhani\nMufidah Arliza Q' },
+        { role: 'Bendahara', names: 'Dede Rosdiana\nMeiria Susilawati' },
+        { role: 'Bidang Sosial dan Operasional', names: 'Dian Yusnita P (koordinator)\nErwin Bayu Aji\nNur Fauziah\nKunto Priyo Jatmiko' },
+        { role: 'Bidang Humas, Teknologi Informasi dan Dana Usaha', names: 'Farah Dwinita (koordinator)\nNasrul Nasihati\nAjeng Sekar Tanjung Sari\nJamilah Zahroh\nFerdinandus Ary Prabowo' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+import config from '@payload-config'
+import { getPayload } from 'payload'
+import { cache } from 'react'
+
+import type { Beranda, Pengaturan, RingkasanDana, Tentang } from '@/payload-types'
+
+// Semua query publik memakai overrideAccess: false agar aturan akses berlaku
+// (mis. penerima tanpa izin publikasi dan usaha nonaktif tidak ikut tampil).
+
+export const getClient = cache(async () => getPayload({ config }))
+
+// Global yang belum pernah diisi (database baru, sebelum seed) diberi nilai kosong
+// agar halaman tetap tampil, bukan error.
+
+export const getPengaturan = cache(async () => {
+  const g = await (await getClient()).findGlobal({ slug: 'pengaturan', depth: 1, overrideAccess: false })
+  return {
+    ...g,
+    kontak: {
+      whatsapp: g.kontak?.whatsapp ?? '',
+      email: g.kontak?.email ?? '',
+      instagram: (g.kontak?.instagram ?? '').replace(/^@/, ''),
+    },
+    rekening: {
+      bank: g.rekening?.bank ?? '',
+      nomor: g.rekening?.nomor ?? '',
+      atasNama: g.rekening?.atasNama ?? '',
+    },
+    konfirmasiDonasi: g.konfirmasiDonasi ?? [],
+  } satisfies Pengaturan
+})
+
+export const getRingkasan = cache(async () => {
+  const g = await (await getClient()).findGlobal({ slug: 'ringkasan-dana', depth: 0, overrideAccess: false })
+  return { ...g, danaTerkumpul: g.danaTerkumpul ?? 0, tanggalUpdate: g.tanggalUpdate ?? '' } satisfies RingkasanDana
+})
+
+export const getBeranda = cache(async () => {
+  const g = await (await getClient()).findGlobal({ slug: 'beranda', depth: 1, overrideAccess: false })
+  return { ...g, judulHero: g.judulHero ?? '', subjudulHero: g.subjudulHero ?? '' } satisfies Beranda
+})
+
+export const getTentang = cache(async () => {
+  const g = await (await getClient()).findGlobal({ slug: 'tentang', depth: 0, overrideAccess: false })
+  return { ...g, latarBelakang: g.latarBelakang ?? '', visi: g.visi ?? '', misi: g.misi ?? [] } satisfies Tentang
+})
+
+export const getLaporan = cache(async (limit = 100) =>
+  (
+    await (await getClient()).find({
+      collection: 'laporan',
+      sort: '-tanggalUnggah',
+      limit,
+      depth: 1,
+      overrideAccess: false,
+    })
+  ).docs,
+)
+
+export const getPenerima = cache(async (limit = 500) => {
+  const res = await (await getClient()).find({
+    collection: 'penerima',
+    sort: '-tanggal',
+    limit,
+    depth: 0,
+    overrideAccess: false,
+  })
+  return { docs: res.docs, total: res.totalDocs }
+})
+
+export const getUsaha = cache(async (limit = 200) =>
+  (
+    await (await getClient()).find({
+      collection: 'usaha',
+      sort: '-createdAt',
+      limit,
+      depth: 1,
+      overrideAccess: false,
+    })
+  ).docs,
+)
+
+export const getGaleri = cache(async (limit = 4) =>
+  (
+    await (await getClient()).find({
+      collection: 'galeri',
+      sort: 'urutan',
+      limit,
+      depth: 1,
+      overrideAccess: false,
+    })
+  ).docs,
+)
+
+export const getPengurus = cache(async () =>
+  (
+    await (await getClient()).find({
+      collection: 'pengurus',
+      sort: 'urutan',
+      limit: 100,
+      depth: 0,
+      overrideAccess: false,
+    })
+  ).docs,
+)

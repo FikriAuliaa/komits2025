@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>KOMITS 2025 — Laporan donasi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#003A79}a:hover{color:#002B5C}
+</style>
+</helmet>
+<div style="font-family:'Source Sans 3',sans-serif;color:#1F2937;font-size:16px;line-height:1.6">
+<dc-import name="Header" active="laporan" hint-size="100%,124px"></dc-import>
+
+<section style="background:#F2F7FC"><div style="max-width:1140px;margin:0 auto;padding:24px 24px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div>
+<nav aria-label="Breadcrumb" style="font-size:14px;color:#5B6472"><a href="Beranda.dc.html">Beranda</a> › Laporan Donasi</nav>
+<h1 style="margin:4px 0 0;font-size:30px;font-weight:700;color:#003A79">Laporan Donasi</h1>
+</div><svg aria-hidden="true" viewBox="0 0 180 120" style="width:170px;flex:none"><rect x="40" y="10" width="80" height="102" rx="6" fill="#FFFFFF" stroke="#003A79" stroke-width="3"></rect><path d="M56 30 h48 M56 42 h34" stroke="#003A79" stroke-width="3" stroke-linecap="round"></path><path d="M60 96 V76 M76 96 V62 M92 96 V70 M108 96 V54" stroke="#24976A" stroke-width="9" stroke-linecap="round"></path><circle cx="134" cy="84" r="18" fill="#E6B120" stroke="#003A79" stroke-width="3"></circle><circle cx="146" cy="58" r="12" fill="#E6B120" stroke="#003A79" stroke-width="3"></circle><path d="M18 112 C60 106 120 116 170 110" fill="none" stroke="#003A79" stroke-width="3" stroke-linecap="round"></path></svg></div></section>
+
+<div style="max-width:1140px;margin:0 auto;padding:32px 24px 56px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<main style="flex:1 1 620px;min-width:0">
+<p style="margin:0;padding:10px 14px;background:#FFF7E0;border:1px solid #F0D58A;font-size:15px"><strong>Update terakhir:</strong> 7 April 2026</p>
+<p style="margin:16px 0 0">Laporan pemasukan dan pengeluaran donasi diunggah setiap bulan dalam format PDF.</p>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:24px">
+<label for="tahun" style="font-weight:600">Tahun</label>
+<select id="tahun" style="min-height:38px;padding:0 10px;border:1px solid #C5CCD6;border-radius:3px;font:15px 'Source Sans 3',sans-serif;background:#FFFFFF"><option>2026</option><option>2025</option></select>
+</div>
+<div style="overflow-x:auto;margin-top:12px">
+<table style="width:100%;min-width:560px;border-collapse:collapse;font-size:15px">
+<thead><tr style="text-align:left;background:#003A79;color:#FFFFFF"><th style="padding:10px 12px;font-weight:600">Periode</th><th style="padding:10px 12px;font-weight:600">Pemasukan</th><th style="padding:10px 12px;font-weight:600">Pengeluaran</th><th style="padding:10px 12px;font-weight:600">Diunggah</th></tr></thead>
+<tbody>
+<sc-for list="{{reports}}" as="r" hint-placeholder-count="2">
+<tr style="border-bottom:1px solid #E5E7EB">
+<td style="padding:12px;font-weight:600">{{r.month}}</td>
+<td style="padding:12px" colspan="2"><a href="{{r.url}}" style="font-weight:600">Unduh PDF</a> <span style="color:#5B6472">(pemasukan &amp; pengeluaran dalam satu file)</span></td>
+<td style="padding:12px;white-space:nowrap;color:#5B6472">{{r.date}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<p style="margin:14px 0 0;font-size:14px;color:#5B6472">Mulai laporan berikutnya, pemasukan dan pengeluaran diunggah sebagai file terpisah.</p>
+</main>
+
+<aside style="flex:0 1 320px;min-width:260px;display:flex;flex-direction:column;gap:24px">
+<div style="border:1px solid #D9DEE5">
+<h2 style="margin:0;padding:10px 16px;background:#003A79;color:#FFFFFF;font-size:16px;font-weight:700">Ringkasan dana</h2>
+<dl style="margin:0;padding:6px 16px 14px;font-size:15px">
+<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EEF0F3"><dt style="color:#5B6472">Dana terkumpul</dt><dd style="margin:0;font-weight:700">Rp4.307.500</dd></div>
+<div style="display:flex;justify-content:space-between;padding:8px 0"><dt style="color:#5B6472">Penerima bantuan</dt><dd style="margin:0;font-weight:700">1 orang</dd></div>
+</dl>
+</div>
+<dc-import name="DonasiBox" hint-size="100%,420px"></dc-import>
+</aside>
+</div>
+
+<dc-import name="Footer" hint-size="100%,260px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      reports: [
+        { month: 'Januari–Maret 2026', date: '7 Apr 2026', url: 'https://komits2025.org/documents/1775559203348-LAPORAN%20KEUANGAN%20KOMITS%20JAN-MAR%202026.pdf' },
+        { month: 'Januari 2026', date: '5 Jan 2026', url: 'https://komits2025.org/documents/1767604129500-Laporan%20Keuangan%20KOMITS.xlsx%20-%20202601.pdf' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

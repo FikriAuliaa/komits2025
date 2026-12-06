@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>KOMITS 2025 — Usaha OTM</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#003A79}a:hover{color:#002B5C}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:12px;background:#E5E7EB;color:#4B5563;font:600 13px/1.4 'Source Sans 3',sans-serif}
+</style>
+</helmet>
+<div style="font-family:'Source Sans 3',sans-serif;color:#1F2937;font-size:16px;line-height:1.6">
+<dc-import name="Header" active="usaha" hint-size="100%,124px"></dc-import>
+
+<section style="background:#F2F7FC"><div style="max-width:1140px;margin:0 auto;padding:24px 24px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px"><div>
+<nav aria-label="Breadcrumb" style="font-size:14px;color:#5B6472"><a href="Beranda.dc.html">Beranda</a> › Usaha OTM</nav>
+<h1 style="margin:4px 0 0;font-size:30px;font-weight:700;color:#003A79">Usaha OTM</h1>
+</div><svg aria-hidden="true" viewBox="0 0 180 120" style="width:170px;flex:none"><path d="M20 44 H160 L152 28 H28 Z" fill="#FFFFFF" stroke="#003A79" stroke-width="3" stroke-linejoin="round"></path><path d="M20 44 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0" fill="#E6B120" stroke="#003A79" stroke-width="3" stroke-linejoin="round"></path><path d="M30 52 V110 M150 52 V110 M14 110 H166" stroke="#003A79" stroke-width="3" stroke-linecap="round"></path><rect x="42" y="78" width="96" height="32" fill="#FFFFFF" stroke="#003A79" stroke-width="3"></rect><circle cx="62" cy="70" r="7" fill="#D65347"></circle><circle cx="82" cy="70" r="7" fill="#24976A"></circle><rect x="96" y="62" width="14" height="16" rx="2" fill="#E3EEF9" stroke="#003A79" stroke-width="2.5"></rect></svg></div></section>
+
+<div style="max-width:1140px;margin:0 auto;padding:32px 24px 56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px">
+<p style="margin:0">Flyer usaha orang tua dan mahasiswa. Klik flyer untuk memperbesar. Transaksi langsung dengan penjual.</p>
+<div style="display:flex;align-items:center;gap:10px">
+<label for="kat" style="font-weight:600">Kategori</label>
+<select id="kat" onChange="{{pickCat}}" style="min-height:38px;padding:0 10px;border:1px solid #C5CCD6;border-radius:3px;font:15px 'Source Sans 3',sans-serif;background:#FFFFFF">
+<option value="semua">Semua</option><option value="makanan">Makanan</option><option value="jasa">Jasa</option><option value="fashion">Fashion</option><option value="rumah">Rumah tangga</option>
+</select>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px;margin-top:24px">
+<sc-for list="{{shops}}" as="s" hint-placeholder-count="5">
+<div style="border:1px solid #D9DEE5;display:flex;flex-direction:column">
+<button type="button" onClick="{{s.open}}" aria-label="Perbesar flyer {{s.title}}" style="padding:0;border:0;background:none;cursor:zoom-in;display:block;width:100%">
+<span class="ph" style="aspect-ratio:3/4;width:100%">FLYER USAHA</span>
+</button>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:2px;flex:1">
+<strong>{{s.title}}</strong>
+<span style="font-size:14px;color:#5B6472">{{s.what}}</span>
+<span style="font-size:13px;color:#5B6472">{{s.note}}</span>
+<sc-if value="{{s.hasWa}}" hint-placeholder-val="{{ true }}"><a href="{{s.wa}}" style="margin-top:8px;display:inline-block;padding:7px 12px;background:#1E8C5A;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:14px;border-radius:3px">Hubungi via WhatsApp</a></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top:40px;padding:16px 18px;border:1px solid #D9DEE5;background:#F3F5F8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<span><strong>Ingin memasang flyer usaha?</strong> Biaya Rp[...] per bulan. Hubungi Bidang Dana Usaha.</span>
+<a href="https://wa.me/6282336121525" style="padding:10px 16px;background:#003A79;color:#FFFFFF;text-decoration:none;font-weight:600;border-radius:3px">Hubungi kami</a>
+</div>
+</div>
+
+<dc-import name="Footer" hint-size="100%,260px"></dc-import>
+
+<sc-if value="{{zoomed}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="Flyer {{zoomName}}" style="position:fixed;inset:0;z-index:10;background:rgba(15,23,42,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;box-sizing:border-box">
+<div class="ph" style="height:min(78vh,720px);aspect-ratio:3/4;max-width:100%">FLYER — {{zoomName}}</div>
+<button type="button" onClick="{{close}}" style="min-height:40px;padding:0 18px;border:1px solid #FFFFFF;background:transparent;color:#FFFFFF;border-radius:3px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer">Tutup</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { zoom: null, cat: 'semua' }; }
+  renderVals() {
+    const all = [
+      { title: 'Juragan Laundry', what: 'Laundry', cat: 'jasa', wa: 'https://wa.me/6281330726543', note: 'Surabaya (3 lokasi)' },
+      { title: 'Dapur Yumei', what: 'Dendeng basah, rendang, ayam bakar', cat: 'makanan', wa: 'https://wa.me/6287872155641', note: 'Dikirim dari Bogor, Rabu–Jumat' },
+      { title: 'Amaraya', what: 'Busana muslim', cat: 'fashion', wa: 'https://wa.me/628122043389', note: 'shopee.co.id/by.amaraya' },
+      { title: 'Mila Craft', what: 'Sprei', cat: 'rumah', wa: 'https://wa.me/6281230040227', note: 'Dikirim dari Jombang' },
+      { title: 'Warteg Putra Bahari', what: 'Warteg', cat: 'makanan', wa: '', note: 'Glagahsari, Yogyakarta' }
+    ];
+    const cat = this.state.cat;
+    const z = this.state.zoom;
+    return {
+      pickCat: (e) => this.setState({ cat: e.target.value }),
+      shops: all.filter((s) => cat === 'semua' || s.cat === cat).map((s) => ({ ...s, hasWa: !!s.wa, open: () => this.setState({ zoom: s.title }) })),
+      zoomed: z !== null,
+      zoomName: z || '',
+      close: () => this.setState({ zoom: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

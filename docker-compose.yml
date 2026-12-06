@@ -1,0 +1,76 @@
+# Menjalankan KOMITS 2025 secara lokal.
+#
+#   docker compose up                 -> aplikasi + Postgres + storage (semua di Docker)
+#   docker compose up -d postgres storage storage-init
+#                                     -> hanya database & storage, lalu `npm run dev` di laptop
+#
+# Konfigurasi dibaca dari file .env (salin dari .env.example).
+
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-http://localhost:3000}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+    ports:
+      - '3000:3000'
+    env_file: .env
+    environment:
+      # Di dalam Docker, host database & storage memakai nama service.
+      DATABASE_URL: postgres://${POSTGRES_USER:-komits}:${POSTGRES_PASSWORD:-komits}@postgres:5432/${POSTGRES_DB:-komits}
+      S3_ENDPOINT: http://storage:8333
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-komits}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-komits}
+      POSTGRES_DB: ${POSTGRES_DB:-komits}
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-komits} -d ${POSTGRES_DB:-komits}']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Storage S3-compatible lokal (SeaweedFS), pengganti R2/S3 saat pengembangan.
+  storage:
+    image: chrislusf/seaweedfs:latest
+    command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -master.volumeSizeLimitMB=1024
+    ports:
+      - '8333:8333'
+    volumes:
+      - storagedata:/data
+      - ./docker/seaweedfs-s3.json:/etc/seaweedfs/s3.json:ro
+    restart: unless-stopped
+
+  # Membuat bucket sekali di awal.
+  storage-init:
+    image: chrislusf/seaweedfs:latest
+    depends_on:
+      - storage
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - |
+        for i in $$(seq 1 30); do
+          echo "s3.bucket.list" | weed shell -master=storage:9333 >/dev/null 2>&1 && break
+          sleep 2
+        done
+        echo "s3.bucket.create -name ${S3_BUCKET:-komits}" | weed shell -master=storage:9333
+        echo "bucket siap"
+
+volumes:
+  pgdata:
+  storagedata:
