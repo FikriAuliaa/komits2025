@@ -7,6 +7,8 @@ export const GaleriKegiatan: CollectionConfig = {
   labels: { singular: 'Foto Kegiatan', plural: 'Galeri Kegiatan' },
   defaultSort: 'urutan',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/',
     useAsTitle: 'caption',
     defaultColumns: ['caption', 'tanggal', 'urutan'],
     group: 'Isi website',

@@ -6,6 +6,8 @@ export const TentangKami: GlobalConfig = {
   slug: 'tentang',
   label: 'Tentang Kami',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/tentang',
     group: 'Halaman',
     description: 'Isi halaman Tentang Kami. Struktur pengurus diatur di menu "Struktur Pengurus".',
   },

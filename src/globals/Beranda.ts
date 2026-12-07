@@ -6,6 +6,8 @@ export const Beranda: GlobalConfig = {
   slug: 'beranda',
   label: 'Beranda',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/',
     group: 'Halaman',
     description: 'Bagian paling atas halaman Beranda.',
   },

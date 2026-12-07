@@ -18,6 +18,19 @@ Semua perubahan langsung tampil di website setelah Anda menekan tombol **Simpan*
 **Lupa kata sandi?** Minta pengurus lain yang berperan Admin untuk menggantinya
 (lihat bagian 9, langkah 5).
 
+### Halaman depan admin
+
+Setelah masuk, halaman depan menampilkan:
+
+- **Pekerjaan rutin**: tombol pintas untuk tugas yang paling sering, misalnya menambah laporan atau mengubah dana terkumpul.
+- **Belum diisi**: daftar data penting yang masih kosong (QRIS, link Google Form, biaya iklan, foto utama, foto galeri). Klik untuk langsung mengisinya.
+- **Lihat website**: membuka website di tab baru.
+
+Saat membuka satu data, tombol kotak dengan panah di sebelah kiri **Simpan** membuka halaman website yang menampilkan data itu.
+
+Pengurus berperan **Editor** tidak melihat menu **Gambar**, **Dokumen PDF**, dan **Pengguna**.
+File tetap diunggah langsung dari formulir laporan, usaha, dan galeri.
+
 ---
 
 ## 2. Menambah laporan donasi

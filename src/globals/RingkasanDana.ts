@@ -6,7 +6,9 @@ export const RingkasanDana: GlobalConfig = {
   slug: 'ringkasan-dana',
   label: 'Ringkasan Dana',
   admin: {
-    group: 'Halaman',
+    hideAPIURL: true,
+    preview: () => '/laporan',
+    group: 'Isi website',
     description: 'Diisi bendahara setiap ada laporan baru.',
   },
   access: {

@@ -13,6 +13,8 @@ export const PengaturanSitus: GlobalConfig = {
   slug: 'pengaturan',
   label: 'Pengaturan Situs',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/#donasi',
     group: 'Pengaturan',
     description: 'Kontak resmi, rekening donasi, QRIS, dan tautan yang tampil di seluruh website.',
   },

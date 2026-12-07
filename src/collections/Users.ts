@@ -6,6 +6,7 @@ export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Pengguna', plural: 'Pengguna' },
   admin: {
+    hideAPIURL: true,
     useAsTitle: 'email',
     defaultColumns: ['nama', 'email', 'role'],
     group: 'Admin',

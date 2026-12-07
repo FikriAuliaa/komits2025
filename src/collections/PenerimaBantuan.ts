@@ -14,6 +14,8 @@ export const PenerimaBantuan: CollectionConfig = {
   labels: { singular: 'Penerima Bantuan', plural: 'Penerima Bantuan' },
   defaultSort: '-tanggal',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/penerima',
     useAsTitle: 'nama',
     defaultColumns: ['nama', 'jenis', 'tanggal', 'izinPublikasi'],
     group: 'Isi website',

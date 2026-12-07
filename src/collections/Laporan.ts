@@ -7,6 +7,8 @@ export const Laporan: CollectionConfig = {
   labels: { singular: 'Laporan', plural: 'Laporan Donasi' },
   defaultSort: '-tanggalUnggah',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/laporan',
     useAsTitle: 'periode',
     defaultColumns: ['periode', 'tahun', 'tanggalUnggah'],
     group: 'Isi website',

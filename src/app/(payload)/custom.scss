@@ -1,0 +1,137 @@
+// Tampilan admin KOMITS. Warna netral memakai variabel tema Payload agar tetap terbaca di mode gelap.
+
+$biru: #003a79;
+$biru-tua: #002b5c;
+$kuning: #e6b120;
+
+// Tombol utama (Simpan, Buat Baru) memakai biru KOMITS.
+.btn--style-primary {
+  --color: #ffffff;
+  --bg-color: #{$biru};
+  --hover-bg: #{$biru-tua};
+  --hover-color: #ffffff;
+}
+
+.komits-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  span {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--theme-text);
+  }
+}
+
+.komits-dash {
+  margin-bottom: 8px;
+
+  &__kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--theme-elevation-150);
+  }
+
+  &__judul {
+    margin: 0;
+  }
+
+  &__sub {
+    margin: 4px 0 0;
+    color: var(--theme-elevation-650);
+  }
+
+  &__lihat {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 4px;
+    background: $kuning;
+    color: $biru-tua;
+    font-weight: 700;
+    text-decoration: none;
+
+    &:hover {
+      background: #d9a41a;
+    }
+  }
+
+  &__label {
+    margin: 28px 0 12px;
+    font-size: 18px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__kartu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--theme-elevation-150);
+    border-radius: 4px;
+    background: var(--theme-elevation-0);
+    color: var(--theme-text);
+    text-decoration: none;
+
+    strong {
+      font-size: 16px;
+    }
+
+    span {
+      color: var(--theme-elevation-650);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    &:hover {
+      border-color: var(--theme-elevation-400);
+      background: var(--theme-elevation-50);
+    }
+  }
+
+  &__daftar {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--theme-elevation-150);
+
+    li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--theme-elevation-150);
+    }
+
+    a {
+      font-weight: 600;
+    }
+
+    span {
+      color: var(--theme-elevation-650);
+      font-size: 14px;
+    }
+  }
+
+  &__lengkap {
+    margin: 0;
+    color: var(--theme-elevation-650);
+  }
+}

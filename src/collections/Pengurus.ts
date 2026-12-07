@@ -7,6 +7,8 @@ export const Pengurus: CollectionConfig = {
   labels: { singular: 'Jabatan Pengurus', plural: 'Struktur Pengurus' },
   defaultSort: 'urutan',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/tentang',
     useAsTitle: 'jabatan',
     defaultColumns: ['jabatan', 'urutan'],
     group: 'Isi website',

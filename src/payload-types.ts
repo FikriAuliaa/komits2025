@@ -100,15 +100,15 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'ringkasan-dana': RingkasanDana;
     beranda: Beranda;
     tentang: Tentang;
-    'ringkasan-dana': RingkasanDana;
     pengaturan: Pengaturan;
   };
   globalsSelect: {
+    'ringkasan-dana': RingkasanDanaSelect<false> | RingkasanDanaSelect<true>;
     beranda: BerandaSelect<false> | BerandaSelect<true>;
     tentang: TentangSelect<false> | TentangSelect<true>;
-    'ringkasan-dana': RingkasanDanaSelect<false> | RingkasanDanaSelect<true>;
     pengaturan: PengaturanSelect<false> | PengaturanSelect<true>;
   };
   locale: null;
@@ -611,6 +611,25 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * Diisi bendahara setiap ada laporan baru.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ringkasan-dana".
+ */
+export interface RingkasanDana {
+  id: number;
+  /**
+   * Angka saja tanpa titik. Contoh: 4307500
+   */
+  danaTerkumpul: number;
+  /**
+   * Tampil sebagai "Update terakhir" di Beranda, Laporan, dan Penerima.
+   */
+  tanggalUpdate: string;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * Bagian paling atas halaman Beranda.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -643,25 +662,6 @@ export interface Tentang {
         id?: string | null;
       }[]
     | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * Diisi bendahara setiap ada laporan baru.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ringkasan-dana".
- */
-export interface RingkasanDana {
-  id: number;
-  /**
-   * Angka saja tanpa titik. Contoh: 4307500
-   */
-  danaTerkumpul: number;
-  /**
-   * Tampil sebagai "Update terakhir" di Beranda, Laporan, dan Penerima.
-   */
-  tanggalUpdate: string;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -725,6 +725,17 @@ export interface Pengaturan {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ringkasan-dana_select".
+ */
+export interface RingkasanDanaSelect<T extends boolean = true> {
+  danaTerkumpul?: T;
+  tanggalUpdate?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "beranda_select".
  */
 export interface BerandaSelect<T extends boolean = true> {
@@ -748,17 +759,6 @@ export interface TentangSelect<T extends boolean = true> {
         teks?: T;
         id?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
-  globalType?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ringkasan-dana_select".
- */
-export interface RingkasanDanaSelect<T extends boolean = true> {
-  danaTerkumpul?: T;
-  tanggalUpdate?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

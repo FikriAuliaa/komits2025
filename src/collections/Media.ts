@@ -1,13 +1,16 @@
 import type { CollectionConfig } from 'payload'
 
-import { isLoggedIn } from '../access'
+import { isAdminUser, isLoggedIn } from '../access'
 
 // Semua gambar: foto, flyer, QRIS.
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Gambar', plural: 'Gambar' },
   admin: {
+    hideAPIURL: true,
     group: 'File',
+    // Editor mengunggah file langsung dari formulir laporan, usaha, dan galeri.
+    hidden: ({ user }) => !isAdminUser(user),
     description: 'Semua gambar yang pernah diunggah (foto, flyer, QRIS).',
   },
   access: {

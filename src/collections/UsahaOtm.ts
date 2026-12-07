@@ -32,6 +32,8 @@ export const UsahaOtm: CollectionConfig = {
   labels: { singular: 'Usaha OTM', plural: 'Usaha OTM' },
   defaultSort: '-createdAt',
   admin: {
+    hideAPIURL: true,
+    preview: () => '/usaha',
     useAsTitle: 'nama',
     defaultColumns: ['nama', 'kategori', 'aktif', 'tayangSampai'],
     group: 'Isi website',

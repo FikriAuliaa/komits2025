@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isLoggedIn } from '../access'
+import { isAdminUser, isLoggedIn } from '../access'
 
 // File PDF (laporan keuangan).
 export const Dokumen: CollectionConfig = {
@@ -8,7 +8,10 @@ export const Dokumen: CollectionConfig = {
   typescript: { interface: 'Dokumen' },
   labels: { singular: 'Dokumen PDF', plural: 'Dokumen PDF' },
   admin: {
+    hideAPIURL: true,
     group: 'File',
+    // Editor mengunggah file langsung dari formulir laporan, usaha, dan galeri.
+    hidden: ({ user }) => !isAdminUser(user),
     description: 'Semua file PDF yang pernah diunggah.',
   },
   access: {

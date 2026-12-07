@@ -37,6 +37,14 @@ export default buildConfig({
     },
     meta: {
       titleSuffix: ' · Admin KOMITS 2025',
+      icons: [{ rel: 'icon', type: 'image/png', url: '/komits-logo.png' }],
+    },
+    components: {
+      graphics: {
+        Logo: '/components/admin/Logo#Logo',
+        Icon: '/components/admin/Ikon#Ikon',
+      },
+      beforeDashboard: ['/components/admin/TugasCepat#TugasCepat'],
     },
   },
   i18n: {
@@ -44,7 +52,7 @@ export default buildConfig({
     fallbackLanguage: 'id',
   },
   collections: [Laporan, PenerimaBantuan, UsahaOtm, GaleriKegiatan, Pengurus, Media, Dokumen, Users],
-  globals: [Beranda, TentangKami, RingkasanDana, PengaturanSitus],
+  globals: [RingkasanDana, Beranda, TentangKami, PengaturanSitus],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
