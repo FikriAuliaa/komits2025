@@ -18,7 +18,9 @@ export function ButuhBantuan({ googleFormUrl, instagramUrl, instagram }: { googl
         </div>
         <TombolGoogleForm
           url={googleFormUrl}
-          className="rounded-[4px] bg-kuning px-[22px] py-[13px] font-bold text-biru-tua no-underline hover:bg-[#d9a41a] hover:text-biru-tua"
+          className="rounded-[4px] px-[22px] py-[13px] font-bold no-underline"
+          aktif="bg-kuning text-biru-tua hover:bg-[#d9a41a] hover:text-biru-tua"
+          nonaktif="border-white/60 text-[#D6E0EE]"
         />
       </section>
       <p className="mt-4 text-[15px] text-teks-3">

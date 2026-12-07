@@ -93,27 +93,27 @@ export default async function TentangPage() {
         <table className="mt-3 border-collapse text-[15px]">
           <tbody>
             <tr>
-              <th scope="row" className="py-1.5 pr-6 text-left font-semibold">
+              <th scope="row" className="py-3 pr-6 text-left font-semibold desktop:py-1.5">
                 WhatsApp
               </th>
               <td>
-                <a href={waLink(kontak.whatsapp)}>{formatWa(kontak.whatsapp)}</a>
+                <a href={waLink(kontak.whatsapp)} className="target-sentuh">{formatWa(kontak.whatsapp)}</a>
               </td>
             </tr>
             <tr>
-              <th scope="row" className="py-1.5 pr-6 text-left font-semibold">
+              <th scope="row" className="py-3 pr-6 text-left font-semibold desktop:py-1.5">
                 Email
               </th>
               <td>
-                <a href={`mailto:${kontak.email}`}>{kontak.email}</a>
+                <a href={`mailto:${kontak.email}`} className="target-sentuh">{kontak.email}</a>
               </td>
             </tr>
             <tr>
-              <th scope="row" className="py-1.5 pr-6 text-left font-semibold">
+              <th scope="row" className="py-3 pr-6 text-left font-semibold desktop:py-1.5">
                 Instagram
               </th>
               <td>
-                <a href={instagramLink(ig)}>@{ig}</a>
+                <a href={instagramLink(ig)} className="target-sentuh">@{ig}</a>
               </td>
             </tr>
           </tbody>

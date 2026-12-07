@@ -29,7 +29,7 @@ export function LaporanTabel({ rows }: { rows: BarisLaporan[] }) {
           id="tahun"
           value={tahun ?? ''}
           onChange={(e) => setTahun(Number(e.target.value))}
-          className="min-h-11 rounded-sm border border-[#C5CCD6] bg-white px-2.5 text-[15px] md:min-h-[38px]"
+          className="min-h-11 rounded-sm border border-[#C5CCD6] bg-white px-2.5 text-[15px] desktop:min-h-[38px]"
         >
           {tahunList.length === 0 && <option value="">–</option>}
           {tahunList.map((t) => (
@@ -62,7 +62,7 @@ export function LaporanTabel({ rows }: { rows: BarisLaporan[] }) {
                 <td className="p-3 font-semibold">{r.periode}</td>
                 {r.gabungan ? (
                   <td className="p-3" colSpan={2}>
-                    <a href={r.gabungan} className="font-semibold" aria-label={`Unduh PDF laporan ${r.periode}`}>
+                    <a href={r.gabungan} className="target-sentuh font-semibold" aria-label={`Unduh PDF laporan ${r.periode}`}>
                       Unduh PDF
                     </a>{' '}
                     <span className="text-teks-2">(pemasukan &amp; pengeluaran dalam satu file)</span>
@@ -71,7 +71,7 @@ export function LaporanTabel({ rows }: { rows: BarisLaporan[] }) {
                   <>
                     <td className="p-3">
                       {r.pemasukan ? (
-                        <a href={r.pemasukan} className="font-semibold" aria-label={`Unduh PDF pemasukan ${r.periode}`}>
+                        <a href={r.pemasukan} className="target-sentuh font-semibold" aria-label={`Unduh PDF pemasukan ${r.periode}`}>
                           Unduh PDF
                         </a>
                       ) : (
@@ -80,7 +80,7 @@ export function LaporanTabel({ rows }: { rows: BarisLaporan[] }) {
                     </td>
                     <td className="p-3">
                       {r.pengeluaran ? (
-                        <a href={r.pengeluaran} className="font-semibold" aria-label={`Unduh PDF pengeluaran ${r.periode}`}>
+                        <a href={r.pengeluaran} className="target-sentuh font-semibold" aria-label={`Unduh PDF pengeluaran ${r.periode}`}>
                           Unduh PDF
                         </a>
                       ) : (

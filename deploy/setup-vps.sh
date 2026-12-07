@@ -33,7 +33,7 @@ fi
 log() { printf '\n==> %s\n' "$*"; }
 rand() { openssl rand -hex "$1"; }
 
-# --- 1. Paket dasar & Docker -------------------------------------------------
+# Paket dasar & Docker
 log "Paket dasar"
 export DEBIAN_FRONTEND=noninteractive
 APT="apt-get -o DPkg::Lock::Timeout=600"   # tunggu bila unattended-upgrades sedang berjalan
@@ -52,7 +52,7 @@ if ! docker compose version >/dev/null 2>&1; then
   $APT install -y docker-compose-plugin
 fi
 
-# --- 2. User deploy ----------------------------------------------------------
+# User deploy
 log "User $DEPLOY_USER"
 if ! id "$DEPLOY_USER" >/dev/null 2>&1; then
   adduser --disabled-password --gecos "" "$DEPLOY_USER"
@@ -69,7 +69,7 @@ fi
 chown "$DEPLOY_USER:$DEPLOY_USER" "$AUTH"
 chmod 600 "$AUTH"
 
-# --- 3. Firewall -------------------------------------------------------------
+# Firewall
 log "Firewall"
 SSH_PORT=$( (sshd -T 2>/dev/null || true) | awk '/^port /{print $2}' | head -1)
 SSH_PORT=${SSH_PORT:-22}
@@ -79,7 +79,7 @@ ufw allow 443 comment 'HTTPS'
 ufw --force enable
 ufw status verbose
 
-# --- 4. Swap -----------------------------------------------------------------
+# Swap
 MEM_MB=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo)
 if [ "$MEM_MB" -lt 3000 ] && [ -z "$(swapon --show --noheadings)" ]; then
   log "Swap 2 GB (RAM ${MEM_MB} MB)"
@@ -90,7 +90,7 @@ if [ "$MEM_MB" -lt 3000 ] && [ -z "$(swapon --show --noheadings)" ]; then
   grep -q '^/swapfile ' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
 fi
 
-# --- 5. Folder aplikasi & konfigurasi ----------------------------------------
+# Folder aplikasi & konfigurasi
 log "Folder $APP_DIR"
 install -d -m 750 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "$APP_DIR"
 

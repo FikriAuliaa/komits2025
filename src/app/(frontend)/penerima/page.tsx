@@ -36,7 +36,9 @@ export default async function PenerimaPage() {
                 <p>Untuk mahasiswa ITS angkatan 2025. Pengajuan diverifikasi oleh tim verifikasi KOMITS.</p>
                 <TombolGoogleForm
                   url={pengaturan.googleFormUrl}
-                  className="mt-3 inline-flex min-h-11 items-center rounded-sm bg-biru px-4 py-2.5 font-semibold text-white no-underline hover:bg-biru-tua hover:text-white"
+                  className="mt-3 inline-flex min-h-11 items-center rounded-sm px-4 py-2.5 font-semibold no-underline"
+                  aktif="bg-biru text-white hover:bg-biru-tua hover:text-white"
+                  nonaktif="border-garis text-teks-2"
                 />
               </div>
             </SidebarWidget>

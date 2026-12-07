@@ -30,7 +30,7 @@ export function Header() {
         <Container className="flex flex-wrap items-stretch justify-between">
           <button
             type="button"
-            className="my-1 flex min-h-11 items-center gap-2.5 rounded-sm px-2 text-[15px] font-semibold text-white md:hidden"
+            className="my-1 flex min-h-11 items-center gap-2.5 rounded-sm px-2 text-[15px] font-semibold text-white hover:bg-biru-tua active:bg-[#001f42] md:hidden"
             aria-expanded={buka}
             aria-controls="menu-utama"
             onClick={() => setBukaDi(buka ? null : pathname)}
@@ -67,7 +67,7 @@ export function Header() {
 
           <Link
             href="/#donasi"
-            className="my-1.5 flex min-h-11 items-center self-center rounded-sm bg-kuning px-[18px] py-2 text-[15px] font-bold text-biru-tua no-underline hover:bg-[#d9a41a] hover:text-biru-tua md:min-h-0"
+            className="my-1.5 flex min-h-11 items-center self-center rounded-sm bg-kuning px-[18px] py-2 text-[15px] font-bold text-biru-tua no-underline hover:bg-[#d9a41a] hover:text-biru-tua desktop:min-h-0"
           >
             Donasi
           </Link>

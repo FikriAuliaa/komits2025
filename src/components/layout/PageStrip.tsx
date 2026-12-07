@@ -19,7 +19,9 @@ export function PageStrip({
       <Container className="flex items-end justify-between gap-4 pt-6 pb-5">
         <div className="min-w-0">
           <nav aria-label="Breadcrumb" className="text-[14px] text-teks-2">
-            <Link href="/">Beranda</Link> › <span aria-current="page">{title}</span>
+            <Link href="/" className="target-sentuh">
+              Beranda
+            </Link> › <span aria-current="page">{title}</span>
           </nav>
           <h1 className="mt-1 text-[26px] leading-tight font-bold text-biru sm:text-[30px]">{title}</h1>
         </div>

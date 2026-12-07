@@ -64,7 +64,7 @@ export function UsahaGrid({
             id="kat"
             value={kat}
             onChange={(e) => setKat(e.target.value)}
-            className="min-h-11 rounded-sm border border-[#C5CCD6] bg-white px-2.5 text-[15px] md:min-h-[38px]"
+            className="min-h-11 rounded-sm border border-[#C5CCD6] bg-white px-2.5 text-[15px] desktop:min-h-[38px]"
           >
             <option value="semua">Semua</option>
             {kategori.map((k) => (
@@ -111,7 +111,7 @@ export function UsahaGrid({
                     href={`https://wa.me/${u.wa}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-2 flex min-h-11 items-center rounded-sm bg-[#1A7D50] px-3 py-[7px] text-[14px] font-semibold text-white no-underline hover:bg-[#156a43] hover:text-white md:min-h-0"
+                    className="mt-2 flex min-h-11 items-center rounded-sm bg-[#1A7D50] px-3 py-[7px] text-[14px] font-semibold text-white no-underline hover:bg-[#156a43] hover:text-white desktop:min-h-0"
                   >
                     Hubungi via WhatsApp
                   </a>
@@ -142,7 +142,7 @@ export function UsahaGrid({
               />
             ) : (
               <Placeholder className="aspect-[3/4] h-[min(78vh,720px)] max-w-full">
-                FLYER — {zoom.item.nama}
+                FLYER: {zoom.item.nama}
               </Placeholder>
             )}
             <div className="flex flex-wrap justify-center gap-2.5">

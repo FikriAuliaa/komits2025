@@ -25,12 +25,10 @@ export async function DonasiBox() {
           />
         ) : (
           <div className="flex size-[140px] items-center justify-center bg-garis-2 text-center text-[13px] text-teks-3">
-            QRIS
-            <br />
-            KOMITS 2025
+            QRIS segera tersedia
           </div>
         )}
-        <p className="mt-3.5 text-teks-2">atau transfer ke</p>
+        <p className="mt-3.5 text-teks-2">{qrisSrc ? 'atau transfer ke' : 'Transfer ke'}</p>
         <p className="mt-0.5">
           <strong>{rekening.bank}</strong> a.n. {rekening.atasNama}
         </p>
@@ -40,14 +38,14 @@ export async function DonasiBox() {
             text={rekening.nomor}
             label="Salin"
             ariaLabel="Salin nomor rekening"
-            className="min-h-11 rounded-sm border border-biru bg-white px-3 text-[14px] font-semibold text-biru hover:bg-biru-muda md:min-h-9"
+            className="min-h-11 rounded-sm border border-biru bg-white px-3 text-[14px] font-semibold text-biru hover:bg-biru-muda desktop:min-h-9"
           />
         </div>
         {konfirmasiDonasi && konfirmasiDonasi.length > 0 && (
           <>
             <p className="mt-4 mb-1.5 font-semibold">Konfirmasi transfer (WhatsApp):</p>
             {konfirmasiDonasi.map((k) => (
-              <a key={k.id ?? k.whatsapp} href={waLink(k.whatsapp)} className="block border-t border-garis-2 py-2.5 no-underline md:py-2">
+              <a key={k.id ?? k.whatsapp} href={waLink(k.whatsapp)} className="block border-t border-garis-2 py-2.5 no-underline desktop:py-2">
                 {k.nama} · {formatWa(k.whatsapp)}
               </a>
             ))}

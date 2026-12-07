@@ -17,7 +17,7 @@ export function UsahaRingkas({ usaha }: { usaha: Usaha[] }) {
             Usaha OTM
           </h2>
           <p className="mt-1.5 text-teks-3">Belanja dari usaha sesama orang tua. Transaksi langsung dengan penjual.</p>
-          <Link href="/usaha" className="mt-2 inline-block py-1 font-semibold">
+          <Link href="/usaha" className="target-sentuh mt-2 inline-block py-1 font-semibold">
             Lihat semua usaha ›
           </Link>
         </div>

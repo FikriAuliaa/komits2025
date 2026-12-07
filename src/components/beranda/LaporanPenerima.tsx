@@ -36,18 +36,18 @@ export function LaporanPenerima({
               <li key={l.id} className="flex justify-between gap-3 border-b border-garis-2 py-2.5">
                 <span>Laporan {l.periode}</span>
                 {f.gabungan ? (
-                  <a href={f.gabungan} className="font-semibold whitespace-nowrap" aria-label={`Unduh PDF laporan ${l.periode}`}>
+                  <a href={f.gabungan} className="target-sentuh font-semibold whitespace-nowrap" aria-label={`Unduh PDF laporan ${l.periode}`}>
                     Unduh PDF
                   </a>
                 ) : (
                   <span className="flex gap-3 whitespace-nowrap">
                     {f.pemasukan && (
-                      <a href={f.pemasukan} className="font-semibold">
+                      <a href={f.pemasukan} className="target-sentuh font-semibold">
                         Pemasukan
                       </a>
                     )}
                     {f.pengeluaran && (
-                      <a href={f.pengeluaran} className="font-semibold">
+                      <a href={f.pengeluaran} className="target-sentuh font-semibold">
                         Pengeluaran
                       </a>
                     )}
@@ -57,7 +57,7 @@ export function LaporanPenerima({
             )
           })}
         </ul>
-        <Link href="/laporan" className="mt-2.5 inline-block py-1 font-semibold">
+        <Link href="/laporan" className="target-sentuh mt-2.5 inline-block py-1 font-semibold">
           Semua laporan ›
         </Link>
       </section>
@@ -84,7 +84,7 @@ export function LaporanPenerima({
           </div>
         ))}
         <p className="mt-2.5 text-[14px] text-[#6B7280]">Nama ditampilkan dengan izin penerima.</p>
-        <Link href="/penerima" className="mt-1.5 inline-block py-1 font-semibold">
+        <Link href="/penerima" className="target-sentuh mt-1.5 inline-block py-1 font-semibold">
           Lihat semua ›
         </Link>
       </section>

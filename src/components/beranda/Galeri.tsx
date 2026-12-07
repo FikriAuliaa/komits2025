@@ -22,7 +22,7 @@ export function Galeri({ foto, instagramUrl }: { foto: GaleriDoc[]; instagramUrl
           <h2 id="judul-galeri" className="text-[22px] font-bold text-biru">
             Galeri kegiatan
           </h2>
-          <a href={instagramUrl} className="font-semibold">
+          <a href={instagramUrl} className="target-sentuh font-semibold">
             Lebih banyak di Instagram ›
           </a>
         </div>

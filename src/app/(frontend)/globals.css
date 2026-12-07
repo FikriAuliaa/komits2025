@@ -1,5 +1,12 @@
 @import 'tailwindcss';
 
+/* Layar lebar dengan mouse. Tablet sentuh tetap memakai target 44 px. */
+@custom-variant desktop {
+  @media (min-width: 48rem) and (pointer: fine) {
+    @slot;
+  }
+}
+
 /* Token desain dari brief (bagian 4) dan mockup-ref. */
 @theme {
   --font-sans: var(--font-source-sans), 'Source Sans 3', system-ui, sans-serif;
@@ -28,6 +35,19 @@
   --container-situs: 1188px; /* 1140 konten + 2 x 24 padding */
 }
 
+/* Area sentuh 44 px untuk tautan teks kecil, tanpa mengubah tata letak. */
+@utility target-sentuh {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 44px;
+    translate: 0 -50%;
+  }
+}
+
 @layer base {
   html {
     color: var(--color-teks);
@@ -49,9 +69,23 @@
   h3 {
     text-wrap: balance;
   }
+  /* Kuning saja hanya 1,97:1 di latar putih; garis biru di dalamnya membuat fokus terlihat di semua latar. */
   :focus-visible {
     outline: 3px solid var(--color-kuning);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-biru);
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  label[for],
+  select,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
   a:hover {
     color: var(--color-biru-tua);

@@ -83,7 +83,7 @@ async function unggah(collection: 'dokumen' | 'media', sumber: string, alt?: str
   return doc.id
 }
 
-// ---------- Laporan ----------
+// Laporan
 log('Laporan donasi…')
 const reports = await getJson<LegacyReport[]>('donation-reports')
 for (const r of reports) {
@@ -111,7 +111,7 @@ for (const r of reports) {
   log(`  dibuat: ${periode}`)
 }
 
-// ---------- Usaha OTM ----------
+// Usaha OTM
 log('Usaha OTM…')
 const shops = await getJson<LegacyShop[]>('marketplace')
 const semuaUsaha = await payload.find({ collection: 'usaha', limit: 200, depth: 0, overrideAccess: true })
@@ -151,7 +151,7 @@ for (const s of shops) {
   }
 }
 
-// ---------- Penerima (hanya jika kosong) ----------
+// Penerima (hanya jika kosong)
 const { totalDocs: jumlahPenerima } = await payload.count({ collection: 'penerima', overrideAccess: true })
 if (jumlahPenerima === 0) {
   log('Penerima bantuan…')
@@ -176,7 +176,7 @@ if (jumlahPenerima === 0) {
   }
 }
 
-// ---------- Ringkasan dana (hanya jika kosong) ----------
+// Ringkasan dana (hanya jika kosong)
 const ringkasan = await payload.findGlobal({ slug: 'ringkasan-dana', depth: 0 })
 if (!ringkasan.danaTerkumpul) {
   const s = await getJson<LegacySummary>('donation-summary')

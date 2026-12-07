@@ -45,7 +45,7 @@ export function Hero({ data }: { data: Beranda }) {
               />
             </div>
           ) : (
-            <Placeholder className="aspect-[4/3] rounded-md">FOTO UTAMA — kegiatan KOMITS 2025</Placeholder>
+            <Placeholder className="aspect-[4/3] rounded-md">FOTO UTAMA: kegiatan KOMITS 2025</Placeholder>
           )}
           <Bintang className="absolute bottom-0 left-0 w-[72px]" />
           <Kilau className="absolute -top-5 -right-[18px] w-14" />

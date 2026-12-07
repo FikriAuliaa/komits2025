@@ -1,23 +1,31 @@
 /**
  * Tombol "Isi Google Form". Selama link belum diisi di admin (Pengaturan Situs),
- * tombol tampil tetapi tidak bisa diklik.
+ * yang tampil adalah label nonaktif "Formulir segera dibuka", bukan tombol.
  */
-export function TombolGoogleForm({ url, className = '' }: { url?: string | null; className?: string }) {
+export function TombolGoogleForm({
+  url,
+  className = '',
+  aktif,
+  nonaktif,
+}: {
+  url?: string | null
+  /** Bentuk dan ukuran, dipakai di kedua keadaan. */
+  className?: string
+  /** Warna dan hover saat link tersedia. */
+  aktif: string
+  /** Warna saat link belum tersedia. */
+  nonaktif: string
+}) {
   if (url) {
     return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+      <a href={url} target="_blank" rel="noopener noreferrer" className={`${className} ${aktif}`}>
         Isi Google Form
       </a>
     )
   }
   return (
-    <span
-      role="link"
-      aria-disabled="true"
-      title="Link Google Form belum tersedia"
-      className={`${className} cursor-not-allowed`}
-    >
-      Isi Google Form
+    <span aria-disabled="true" className={`${className} ${nonaktif} border border-dashed`}>
+      Formulir segera dibuka
     </span>
   )
 }

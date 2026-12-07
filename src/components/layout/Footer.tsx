@@ -12,7 +12,7 @@ export async function Footer() {
   // Selalu dirender saat diminta (data kontak dari CMS), tidak saat build.
   await connection()
   const { kontak } = await getPengaturan()
-  const linkCls = 'block py-2.5 text-footer-teks no-underline hover:text-white hover:underline md:py-0'
+  const linkCls = 'block py-2.5 text-footer-teks no-underline hover:text-white hover:underline desktop:py-0'
 
   return (
     <footer className="bg-footer text-[15px] leading-[1.6] text-footer-teks">

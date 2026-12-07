@@ -24,7 +24,7 @@ export function PitaDonasi({ pengaturan }: { pengaturan: Pengaturan }) {
             Donasi
           </h2>
           <p className="mt-1.5">
-            Scan QRIS, atau transfer ke{' '}
+            {qrisSrc ? 'Scan QRIS, atau transfer ke' : 'Transfer ke'}{' '}
             <strong>
               {rekening.bank} {rekening.nomor}
             </strong>{' '}
@@ -33,7 +33,7 @@ export function PitaDonasi({ pengaturan }: { pengaturan: Pengaturan }) {
           <CopyButton
             text={rekening.nomor}
             label="Salin nomor rekening"
-            className="mt-2.5 min-h-11 rounded-[4px] border-[1.5px] border-biru bg-transparent px-3.5 text-[15px] font-semibold text-biru hover:bg-white md:min-h-[38px]"
+            className="mt-2.5 min-h-11 rounded-[4px] border-[1.5px] border-biru bg-transparent px-3.5 text-[15px] font-semibold text-biru hover:bg-white desktop:min-h-[38px]"
           />
         </div>
         {qrisSrc ? (
@@ -46,9 +46,7 @@ export function PitaDonasi({ pengaturan }: { pengaturan: Pengaturan }) {
           />
         ) : (
           <div className="flex size-[132px] flex-none items-center justify-center border border-[#E8D9A8] bg-white p-2 text-center text-[11px] leading-[1.3] font-semibold text-teks-3">
-            QRIS
-            <br />
-            KOMITS 2025
+            QRIS segera tersedia
           </div>
         )}
         {konfirmasiDonasi && konfirmasiDonasi.length > 0 && (
@@ -58,7 +56,7 @@ export function PitaDonasi({ pengaturan }: { pengaturan: Pengaturan }) {
               <a
                 key={k.id ?? k.whatsapp}
                 href={waLink(k.whatsapp)}
-                className={`block py-2.5 no-underline md:py-1.5 ${i < konfirmasiDonasi.length - 1 ? 'border-b border-[#EBDDB0]' : ''}`}
+                className={`block py-2.5 no-underline desktop:py-1.5 ${i < konfirmasiDonasi.length - 1 ? 'border-b border-[#EBDDB0]' : ''}`}
               >
                 {k.nama} · {formatWa(k.whatsapp)}
               </a>
