@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import React from 'react'
 
 import { Analytics } from '@/components/layout/Analytics'
@@ -8,7 +9,6 @@ import { sourceSans } from '@/app/fonts/sourceSans'
 import { OG_IMAGE } from '@/lib/seo'
 
 import './globals.css'
-
 
 const DESKRIPSI =
   'Komunitas orang tua mahasiswa ITS angkatan 2025, didukung resmi IKOMA ITS. Informasi donasi, laporan dana, penerima bantuan, dan usaha anggota.'
@@ -47,10 +47,10 @@ const REDIRECT_HASH = `(function(){var m={'#about':'/tentang','#donate':'/#donas
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={sourceSans.variable}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: REDIRECT_HASH }} />
-      </head>
       <body>
+        <Script id="redirect-hash" strategy="beforeInteractive">
+          {REDIRECT_HASH}
+        </Script>
         <a
           href="#konten"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2"
