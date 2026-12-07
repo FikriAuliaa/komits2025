@@ -1,15 +1,95 @@
-// Tampilan admin KOMITS. Warna netral memakai variabel tema Payload agar tetap terbaca di mode gelap.
+// Tampilan admin KOMITS, mengikuti warna dan font website utama.
 
 $biru: #003a79;
 $biru-tua: #002b5c;
 $kuning: #e6b120;
+$biru-muda: #f2f7fc;
+$biru-pucat: #e3eef9;
+$garis: #d9dee5;
+$teks: #1f2937;
+$teks-2: #5b6472;
 
-// Tombol utama (Simpan, Buat Baru) memakai biru KOMITS.
-.btn--style-primary {
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../fonts/source-sans-3-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../fonts/source-sans-3-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../fonts/source-sans-3-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root,
+html[data-theme='light'] {
+  --font-body: 'Source Sans 3', system-ui, sans-serif;
+  --theme-text: #{$teks};
+}
+
+body {
+  font-size: 16px;
+}
+
+// Menu kiri: latar biru muda, tautan biru, seperti nuansa website.
+.nav {
+  background: $biru-muda;
+  border-right-color: $garis;
+}
+
+.nav-group__toggle {
+  color: $teks-2;
+  font-weight: 600;
+}
+
+.nav__link {
+  color: $biru;
+  min-height: 36px;
+
+  &.active,
+  &:has(.nav__link-indicator) {
+    color: $biru-tua;
+  }
+}
+
+.nav__link-indicator {
+  background: $biru;
+}
+
+.app-header {
+  background: #ffffff;
+  border-bottom: 1px solid $garis;
+}
+
+h1,
+h2,
+h3 {
+  color: $biru;
+}
+
+a:not(.btn) {
+  color: $biru;
+}
+
+// Tombol utama (Simpan) dan tombol Buat Baru memakai biru KOMITS.
+.btn--style-primary,
+.btn--style-pill {
   --color: #ffffff;
   --bg-color: #{$biru};
   --hover-bg: #{$biru-tua};
   --hover-color: #ffffff;
+}
+
+// Baris tabel: garis dan hover biru pucat.
+.table tbody tr:hover {
+  background: $biru-pucat;
 }
 
 .komits-logo {

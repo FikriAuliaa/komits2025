@@ -32,6 +32,8 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || '',
   admin: {
     user: Users.slug,
+    // Selalu terang, mengikuti tampilan website utama.
+    theme: 'light',
     importMap: {
       baseDir: path.resolve(dirname),
     },
