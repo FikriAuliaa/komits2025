@@ -1,0 +1,13 @@
+# Reverse proxy HTTPS untuk KOMITS 2025 (dipakai docker-compose.prod.yml).
+# Sertifikat Let's Encrypt diambil & diperpanjang otomatis oleh Caddy.
+# Domain diambil dari SITE_DOMAIN di /opt/komits2025/.env.
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:3000
+}
+
+# Akses lewat HTTP atau langsung ke IP -> dialihkan ke alamat HTTPS resmi.
+http:// {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}

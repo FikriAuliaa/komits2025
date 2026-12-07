@@ -2,7 +2,7 @@
 # Persiapan VPS untuk KOMITS 2025. Jalankan SEKALI sebagai root di VPS baru (Ubuntu / Debian):
 #
 #   curl -fsSL https://raw.githubusercontent.com/FikriAuliaa/komits2025/main/deploy/setup-vps.sh -o setup-vps.sh
-#   sudo SERVER_URL=http://IP_PUBLIK bash setup-vps.sh "ssh-ed25519 AAAA... github-actions-komits"
+#   sudo SITE_DOMAIN=komits2025.contoh.id bash setup-vps.sh "ssh-ed25519 AAAA... github-actions-komits"
 #
 # Argumen: kunci PUBLIK SSH untuk GitHub Actions (lihat docs/deploy-vps.md, langkah 1).
 # Aman dijalankan ulang: yang sudah ada tidak ditimpa (.env dan kunci storage tidak diganti).
@@ -10,7 +10,7 @@
 # Yang dilakukan:
 #   1. Install Docker + docker compose
 #   2. Buat user "deploy" (anggota grup docker) dan pasang kunci SSH GitHub Actions
-#   3. Firewall (UFW): hanya SSH dan HTTP (80) yang dibuka
+#   3. Firewall (UFW): hanya SSH, HTTP (80) dan HTTPS (443) yang dibuka
 #   4. Swap 2 GB bila RAM kecil dan belum ada swap
 #   5. Folder /opt/komits2025 berisi .env dan konfigurasi storage dengan kata sandi acak
 
@@ -75,7 +75,7 @@ SSH_PORT=$( (sshd -T 2>/dev/null || true) | awk '/^port /{print $2}' | head -1)
 SSH_PORT=${SSH_PORT:-22}
 ufw allow "$SSH_PORT/tcp" comment 'SSH'
 ufw allow 80/tcp comment 'HTTP'
-# Nanti bila sudah ada domain + HTTPS: ufw allow 443/tcp
+ufw allow 443 comment 'HTTPS'
 ufw --force enable
 ufw status verbose
 
@@ -116,13 +116,14 @@ else
 fi
 
 if [ ! -f "$APP_DIR/.env" ]; then
-  # Alamat publik. Di VPS ber-NAT, hostname -I memberi IP privat: isi SERVER_URL saat menjalankan skrip.
-  SERVER_URL="${SERVER_URL:-http://$(hostname -I | awk '{print $1}')}"
+  # Domain publik (DNS A record harus sudah mengarah ke IP server). HTTPS dipasang otomatis oleh Caddy.
+  SITE_DOMAIN="${SITE_DOMAIN:?Isi SITE_DOMAIN, mis. sudo SITE_DOMAIN=komits2025.contoh.id bash $0 ...}"
   DB_PASS="$(rand 24)"
   cat > "$APP_DIR/.env" <<ENV
 # Dibuat oleh deploy/setup-vps.sh. JANGAN di-commit / dibagikan.
-# Bila nanti memakai domain: ganti NEXT_PUBLIC_SERVER_URL di sini DAN variable SERVER_URL di GitHub.
-NEXT_PUBLIC_SERVER_URL=$SERVER_URL
+# Bila domain diganti: ubah SITE_DOMAIN dan NEXT_PUBLIC_SERVER_URL di sini DAN variable SERVER_URL di GitHub.
+SITE_DOMAIN=$SITE_DOMAIN
+NEXT_PUBLIC_SERVER_URL=https://$SITE_DOMAIN
 PAYLOAD_SECRET=$(rand 32)
 
 POSTGRES_USER=komits
@@ -140,7 +141,7 @@ S3_FORCE_PATH_STYLE=true
 
 NEXT_PUBLIC_GA_ID=
 ENV
-  echo ".env dibuat (NEXT_PUBLIC_SERVER_URL=$SERVER_URL). Pastikan ini alamat PUBLIK server."
+  echo ".env dibuat (https://$SITE_DOMAIN)."
 else
   echo ".env sudah ada, tidak diubah."
 fi

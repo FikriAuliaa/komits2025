@@ -3,12 +3,11 @@
 # Image aplikasi dibangun di GitHub Actions dan diambil dari GHCR, tidak dibangun di server.
 # File ini disalin otomatis ke /opt/komits2025 setiap deploy.
 # Konfigurasi dari /opt/komits2025/.env (dibuat oleh deploy/setup-vps.sh).
+# Caddy menerima HTTP/HTTPS (port 80/443) dan meneruskan ke aplikasi; sertifikat HTTPS otomatis.
 
 services:
   app:
     image: ${APP_IMAGE:-ghcr.io/fikriauliaa/komits2025:latest}
-    ports:
-      - '80:3000'
     env_file: .env
     environment:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
@@ -18,6 +17,22 @@ services:
         condition: service_healthy
       storage-init:
         condition: service_completed_successfully
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on:
+      - app
     restart: unless-stopped
 
   postgres:
@@ -66,3 +81,5 @@ services:
 volumes:
   pgdata:
   storagedata:
+  caddydata:
+  caddyconfig:

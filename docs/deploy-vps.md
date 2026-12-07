@@ -15,16 +15,22 @@ Server tidak perlu Node.js atau kode sumber; isinya hanya Docker dan folder `/op
   .env                     konfigurasi & kata sandi (dibuat setup-vps.sh, jangan dibagikan)
   seaweedfs-s3.json        kunci storage file (dibuat setup-vps.sh)
   docker-compose.prod.yml  disalin otomatis setiap deploy
+  Caddyfile                disalin otomatis setiap deploy (dari deploy/Caddyfile)
 ```
 
-Yang berjalan di VPS: aplikasi (port 80), PostgreSQL dan storage SeaweedFS. Database dan storage
+Yang berjalan di VPS: Caddy (HTTPS, port 80/443, sertifikat Let's Encrypt otomatis), aplikasi, PostgreSQL dan storage SeaweedFS. Database dan storage
 hanya bisa diakses dari dalam server, tidak dari internet.
 
 ---
 
 ## Persiapan (sekali saja)
 
-Butuh VPS Ubuntu 22.04/24.04 atau Debian 12, minimal 1 GB RAM (2 GB disarankan), dan akses `root`.
+Butuh VPS Ubuntu 22.04 atau lebih baru / Debian 12, minimal 1 GB RAM (2 GB disarankan), akses `root`, dan
+**domain** dengan DNS **A record** yang mengarah ke IP VPS. Isinya hanya IP (mis. `103.139.193.170`), tanpa
+`http://`, dan jenisnya **A**, bukan CNAME. Cek: `dig +short NAMA_DOMAIN A` harus menampilkan IP VPS.
+
+HTTPS wajib: panel admin (Payload) tidak bisa login lewat HTTP biasa, karena browser hanya mengirim
+header keamanan yang dibutuhkan Payload (`Sec-Fetch-Site`) di halaman HTTPS.
 
 ### 1. Buat kunci SSH khusus GitHub Actions (di laptop)
 
@@ -37,14 +43,14 @@ Kunci ini hanya untuk deploy. Jangan pakai kunci SSH pribadi Anda.
 
 ### 2. Siapkan VPS
 
-Dari laptop, salin skrip ke VPS lalu jalankan sebagai root (ganti `IP_VPS`):
+Dari laptop, salin skrip ke VPS lalu jalankan sebagai root (ganti `IP_VPS` dan `NAMA_DOMAIN`):
 
 ```bash
 scp deploy/setup-vps.sh root@IP_VPS:/root/
-ssh root@IP_VPS "SERVER_URL=http://IP_VPS bash /root/setup-vps.sh '$(cat ~/.ssh/komits_deploy.pub)'"
+ssh root@IP_VPS "SITE_DOMAIN=NAMA_DOMAIN bash /root/setup-vps.sh '$(cat ~/.ssh/komits_deploy.pub)'"
 ```
 
-Skrip ini memasang Docker, membuat user `deploy`, mengaktifkan firewall (hanya SSH dan port 80),
+Skrip ini memasang Docker, membuat user `deploy`, mengaktifkan firewall (hanya SSH, port 80 dan 443),
 menambah swap bila RAM kecil, dan membuat `/opt/komits2025/.env` dengan kata sandi acak.
 Aman dijalankan ulang: `.env` yang sudah ada tidak ditimpa.
 
@@ -72,7 +78,7 @@ Tab **Variables** → *New repository variable*:
 
 | Nama | Isi |
 |---|---|
-| `SERVER_URL` | alamat publik situs, mis. `http://203.0.113.10` (tanpa `/` di akhir) |
+| `SERVER_URL` | alamat publik situs, mis. `https://komits2025.contoh.id` (tanpa `/` di akhir) |
 | `GA_ID` | *(opsional)* ID Google Analytics 4, `G-XXXXXXX` |
 
 `SERVER_URL` ditanam ke dalam build (tautan gambar preview WhatsApp/Facebook), jadi harus sama dengan
@@ -81,7 +87,8 @@ Tab **Variables** → *New repository variable*:
 ### 4. Deploy pertama
 
 Push ke `main`, atau buka tab **Actions → Deploy → Run workflow**.
-Tunggu sampai ketiga job hijau, lalu buka `http://IP_VPS`.
+Tunggu sampai ketiga job hijau, lalu buka `https://NAMA_DOMAIN`. Sertifikat HTTPS diambil otomatis pada
+akses pertama (beberapa detik).
 
 ### 5. Isi data awal (dari laptop)
 
@@ -96,7 +103,7 @@ Skrip ini membuka SSH tunnel ke database dan storage di VPS, lalu menjalankan `n
 
 ### 6. Buat akun admin
 
-Buka `http://IP_VPS/admin` dan buat akun pertama (otomatis menjadi Admin). Lakukan **segera** setelah
+Buka `https://NAMA_DOMAIN/admin` dan buat akun pertama (otomatis menjadi Admin). Lakukan **segera** setelah
 deploy pertama: sampai akun pertama dibuat, siapa pun yang membuka `/admin` bisa membuatnya.
 
 ---
@@ -126,14 +133,12 @@ Simpan salinannya di luar VPS (mis. `scp` ke laptop).
 
 ---
 
-## Nanti: domain & HTTPS
+## Mengganti domain
 
-Saat domain sudah ada (mis. `komits2025.org`) dan diarahkan (DNS A record) ke IP VPS:
-
-1. Ganti `SERVER_URL` di GitHub dan `NEXT_PUBLIC_SERVER_URL` di `/opt/komits2025/.env` menjadi `https://komits2025.org`.
-2. Tambah reverse proxy HTTPS (mis. Caddy) di depan aplikasi dan buka port 443 (`ufw allow 443/tcp`).
-   Ini perlu sedikit perubahan di `docker-compose.prod.yml` (aplikasi tidak lagi langsung di port 80).
-3. Deploy ulang.
+1. Buat DNS **A record** domain baru ke IP VPS.
+2. Di `/opt/komits2025/.env`: ubah `SITE_DOMAIN` dan `NEXT_PUBLIC_SERVER_URL` (`https://domain-baru`).
+3. Di GitHub: ubah variable `SERVER_URL` menjadi `https://domain-baru`.
+4. Jalankan workflow Deploy (Actions → Deploy → Run workflow). Caddy mengambil sertifikat baru otomatis.
 
 ---
 
@@ -145,4 +150,5 @@ Saat domain sudah ada (mis. `komits2025.org`) dan diarahkan (DNS A record) ke IP
 | Job *Deploy* gagal: `Permission denied (publickey)` | `VPS_SSH_KEY` salah/terpotong, atau kunci publik belum ada di `/home/deploy/.ssh/authorized_keys` |
 | Job *Deploy* gagal: `Host key verification failed` | IP VPS berubah atau server diinstal ulang: perbarui `VPS_KNOWN_HOSTS` |
 | Job *Deploy* gagal: "tidak merespons setelah 90 detik" | Lihat log di output job. Biasanya `.env` di VPS salah (mis. kata sandi database diubah setelah database dibuat) |
-| `/admin` tidak bisa login | Pastikan alamat di browser sama persis dengan `NEXT_PUBLIC_SERVER_URL` |
+| `/admin`: tekan Masuk tapi tidak terjadi apa-apa | Situs dibuka lewat `http://` atau IP. Buka lewat `https://NAMA_DOMAIN` (sama persis dengan `NEXT_PUBLIC_SERVER_URL`) |
+| Browser: sertifikat tidak valid / situs tidak bisa dibuka | DNS belum benar (harus A record ke IP VPS) atau belum menyebar. Lihat log: `docker compose -f docker-compose.prod.yml logs caddy` |
