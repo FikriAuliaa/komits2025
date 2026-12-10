@@ -102,8 +102,8 @@ jobs:
           printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' \
             "$VPS_HOST" "$VPS_USER" "$VPS_PORT" > ~/.ssh/config
 
-      - name: Salin docker-compose.prod.yml & Caddyfile
-        run: scp docker-compose.prod.yml deploy/Caddyfile vps:"$APP_DIR/"
+      - name: Salin docker-compose.prod.yml
+        run: scp docker-compose.prod.yml vps:"$APP_DIR/"
 
       - name: Login GHCR di VPS
         env:
@@ -117,6 +117,7 @@ jobs:
           cd "$APP_DIR"
           export APP_IMAGE
           trap 'docker logout ghcr.io >/dev/null' EXIT
+          docker network inspect web >/dev/null 2>&1 || docker network create web
           docker compose -f docker-compose.prod.yml pull
           docker compose -f docker-compose.prod.yml up -d --remove-orphans
           # Hapus image lama yang tidak dipakai container mana pun.

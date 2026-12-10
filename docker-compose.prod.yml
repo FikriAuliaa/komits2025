@@ -3,7 +3,8 @@
 # Image aplikasi dibangun di GitHub Actions dan diambil dari GHCR, tidak dibangun di server.
 # File ini disalin otomatis ke /opt/komits2025 setiap deploy.
 # Konfigurasi dari /opt/komits2025/.env (dibuat oleh deploy/setup-vps.sh).
-# Caddy menerima HTTP/HTTPS (port 80/443) dan meneruskan ke aplikasi; sertifikat HTTPS otomatis.
+# HTTPS (port 80/443) ditangani Caddy bersama dari repo FikriAuliaa/server-proxy (/opt/proxy),
+# yang meneruskan domain ke service app lewat network Docker "web" (alias komits-app).
 
 services:
   app:
@@ -17,22 +18,11 @@ services:
         condition: service_healthy
       storage-init:
         condition: service_completed_successfully
-    restart: unless-stopped
-
-  caddy:
-    image: caddy:2-alpine
-    ports:
-      - '80:80'
-      - '443:443'
-      - '443:443/udp'
-    environment:
-      SITE_DOMAIN: ${SITE_DOMAIN}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddydata:/data
-      - caddyconfig:/config
-    depends_on:
-      - app
+    networks:
+      default:
+      web:
+        aliases:
+          - komits-app
     restart: unless-stopped
 
   postgres:
@@ -81,5 +71,7 @@ services:
 volumes:
   pgdata:
   storagedata:
-  caddydata:
-  caddyconfig:
+
+networks:
+  web:
+    external: true

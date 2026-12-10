@@ -15,10 +15,9 @@ Server tidak perlu Node.js atau kode sumber; isinya hanya Docker dan folder `/op
   .env                     konfigurasi & kata sandi (dibuat setup-vps.sh, jangan dibagikan)
   seaweedfs-s3.json        kunci storage file (dibuat setup-vps.sh)
   docker-compose.prod.yml  disalin otomatis setiap deploy
-  Caddyfile                disalin otomatis setiap deploy (dari deploy/Caddyfile)
 ```
 
-Yang berjalan di VPS: Caddy (HTTPS, port 80/443, sertifikat Let's Encrypt otomatis), aplikasi, PostgreSQL dan storage SeaweedFS. Database dan storage
+Yang berjalan di VPS: aplikasi, PostgreSQL dan storage SeaweedFS. Database dan storage
 hanya bisa diakses dari dalam server, tidak dari internet.
 
 ---
@@ -138,7 +137,7 @@ Simpan salinannya di luar VPS (mis. `scp` ke laptop).
 1. Buat DNS **A record** domain baru ke IP VPS.
 2. Di `/opt/komits2025/.env`: ubah `SITE_DOMAIN` dan `NEXT_PUBLIC_SERVER_URL` (`https://domain-baru`).
 3. Di GitHub: ubah variable `SERVER_URL` menjadi `https://domain-baru`.
-4. Jalankan workflow Deploy (Actions → Deploy → Run workflow). Caddy mengambil sertifikat baru otomatis.
+4. Ubah domain di `Caddyfile` repo FikriAuliaa/server-proxy lalu push; Caddy mengambil sertifikat baru otomatis. Jalankan juga workflow Deploy di repo ini.
 
 ---
 
