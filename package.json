@@ -18,7 +18,8 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
     "import-legacy": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-legacy.ts",
     "isi-penerima": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/isi-penerima.ts",
-    "pasang-qris": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/pasang-qris.ts"
+    "pasang-qris": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/pasang-qris.ts",
+    "pasang-foto": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/pasang-foto.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

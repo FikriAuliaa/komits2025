@@ -6,7 +6,7 @@ type P = SVGProps<SVGSVGElement>
 const base = { 'aria-hidden': true, focusable: false } as const
 
 const B = '#0078BF' // biru garis
-const K = '#FFF000' // kuning
+const K = '#E6B120' // kuning
 const M = '#D65347' // merah logo
 const H = '#24976A' // hijau logo
 const PU = '#82C1E2' // isian biru pucat
