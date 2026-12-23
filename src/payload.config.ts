@@ -13,6 +13,7 @@ import { Laporan } from './collections/Laporan'
 import { Media } from './collections/Media'
 import { PenerimaBantuan } from './collections/PenerimaBantuan'
 import { Pengurus } from './collections/Pengurus'
+import { Merchandise } from './collections/Merchandise'
 import { UsahaOtm } from './collections/UsahaOtm'
 import { Users } from './collections/Users'
 import { Beranda } from './globals/Beranda'
@@ -53,7 +54,7 @@ export default buildConfig({
     supportedLanguages: { id },
     fallbackLanguage: 'id',
   },
-  collections: [Laporan, PenerimaBantuan, UsahaOtm, GaleriKegiatan, Pengurus, Media, Dokumen, Users],
+  collections: [Laporan, PenerimaBantuan, UsahaOtm, Merchandise, GaleriKegiatan, Pengurus, Media, Dokumen, Users],
   globals: [RingkasanDana, Beranda, TentangKami, PengaturanSitus],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

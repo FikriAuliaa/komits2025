@@ -14,13 +14,13 @@ export function ButuhBantuan({ googleFormUrl, instagramUrl, instagram }: { googl
           <h2 id="judul-butuh" className="text-[24px] font-bold">
             Butuh bantuan biaya kuliah atau sarana belajar?
           </h2>
-          <p className="mt-1.5 text-[#D6E0EE]">Untuk mahasiswa ITS 2025. Pengajuan diverifikasi tim KOMITS.</p>
+          <p className="mt-1.5 text-white/90">Untuk mahasiswa ITS 2025. Pengajuan diverifikasi tim KOMITS.</p>
         </div>
         <TombolGoogleForm
           url={googleFormUrl}
           className="rounded-[4px] px-[22px] py-[13px] font-bold no-underline"
-          aktif="bg-kuning text-biru-tua hover:bg-[#d9a41a] hover:text-biru-tua"
-          nonaktif="border-white/60 text-[#D6E0EE]"
+          aktif="bg-kuning text-biru-tua hover:bg-kuning-tua hover:text-biru-tua"
+          nonaktif="border-white/70 text-white/90"
         />
       </section>
       <p className="mt-4 text-[15px] text-teks-3">

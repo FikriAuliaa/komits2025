@@ -4,4 +4,5 @@ export const MENU = [
   { href: '/laporan', label: 'Laporan Donasi' },
   { href: '/penerima', label: 'Penerima Bantuan' },
   { href: '/usaha', label: 'Usaha OTM' },
+  { href: '/merchandise', label: 'Merchandise' },
 ] as const

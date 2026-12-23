@@ -57,16 +57,33 @@ export const getLaporan = cache(async (limit = 100) =>
   ).docs,
 )
 
-export const getPenerima = cache(async (limit = 500) => {
-  const res = await (await getClient()).find({
-    collection: 'penerima',
-    sort: '-tanggal',
-    limit,
-    depth: 0,
-    overrideAccess: false,
-  })
-  return { docs: res.docs, total: res.totalDocs }
+export const getPenerima = cache(async (limit = 500, hanyaLolos = false) => {
+  const client = await getClient()
+  const [res, lolos] = await Promise.all([
+    client.find({
+      collection: 'penerima',
+      sort: 'urutan',
+      limit,
+      depth: 0,
+      overrideAccess: false,
+      ...(hanyaLolos ? { where: { status: { equals: 'lolos' } } } : {}),
+    }),
+    client.count({ collection: 'penerima', where: { status: { equals: 'lolos' } }, overrideAccess: false }),
+  ])
+  return { docs: res.docs, total: lolos.totalDocs }
 })
+
+export const getMerchandise = cache(async (limit = 200) =>
+  (
+    await (await getClient()).find({
+      collection: 'merchandise',
+      sort: 'urutan',
+      limit,
+      depth: 1,
+      overrideAccess: false,
+    })
+  ).docs,
+)
 
 export const getUsaha = cache(async (limit = 200) =>
   (

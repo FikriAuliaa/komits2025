@@ -32,7 +32,7 @@ export async function GET() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={logoSrc} width={150} height={150} alt="" />
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            <div style={{ fontSize: 72, fontWeight: 700, color: '#003A79' }}>KOMITS 2025</div>
+            <div style={{ fontSize: 72, fontWeight: 700, color: '#0078BF' }}>KOMITS 2025</div>
             <div style={{ fontSize: 36, color: '#4B5563' }}>Kepedulian OTM ITS</div>
           </div>
         </div>
@@ -44,7 +44,7 @@ export async function GET() {
             Komunitas orang tua mahasiswa ITS angkatan 2025, didukung resmi IKOMA ITS.
           </div>
         </div>
-        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 16, background: '#003A79', display: 'flex' }} />
+        <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 16, background: '#0078BF', display: 'flex' }} />
       </div>
     ),
     {

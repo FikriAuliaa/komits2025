@@ -33,12 +33,12 @@ export async function DonasiBox() {
           <strong>{rekening.bank}</strong> a.n. {rekening.atasNama}
         </p>
         <div className="mt-0.5 flex items-center gap-2.5">
-          <span className="text-[22px] font-bold text-biru tabular-nums">{rekening.nomor}</span>
+          <span className="text-[22px] font-bold text-biru-tua tabular-nums">{rekening.nomor}</span>
           <CopyButton
             text={rekening.nomor}
             label="Salin"
             ariaLabel="Salin nomor rekening"
-            className="min-h-11 rounded-sm border border-biru bg-white px-3 text-[14px] font-semibold text-biru hover:bg-biru-muda desktop:min-h-9"
+            className="min-h-11 rounded-sm border border-biru-tua bg-white px-3 text-[14px] font-semibold text-biru-tua hover:bg-biru-muda desktop:min-h-9"
           />
         </div>
         {konfirmasiDonasi && konfirmasiDonasi.length > 0 && (

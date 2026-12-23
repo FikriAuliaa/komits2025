@@ -38,11 +38,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#003A79',
+  themeColor: '#0078BF',
 }
 
 // Alamat lama berbasis hash (situs SPA lama) dialihkan ke halaman baru.
-const REDIRECT_HASH = `(function(){var m={'#about':'/tentang','#donate':'/#donasi','#reports':'/laporan','#market':'/usaha','#beneficiaries':'/penerima','#jobs':'/'};var t=m[location.hash];if(location.pathname!=='/'||!t)return;if(t==='/'){history.replaceState(null,'','/')}else{location.replace(t)}})();`
+const REDIRECT_HASH = `(function(){var m={'#about':'/tentang','#donate':'/donasi','#reports':'/laporan','#market':'/usaha','#beneficiaries':'/penerima','#jobs':'/'};var t=m[location.hash];if(location.pathname!=='/'||!t)return;if(t==='/'){history.replaceState(null,'','/')}else{location.replace(t)}})();`
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

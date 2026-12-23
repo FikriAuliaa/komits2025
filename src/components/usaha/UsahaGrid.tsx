@@ -55,7 +55,7 @@ export function UsahaGrid({
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <p>Flyer usaha orang tua dan mahasiswa. Klik flyer untuk memperbesar. Transaksi langsung dengan penjual.</p>
+        <p>Flyer usaha orang tua dan mahasiswa. Klik flyer untuk memperbesar. Klik tombol &quot;Hubungi via WhatsApp&quot; untuk bertransaksi langsung dengan penjual.</p>
         <div className="flex items-center gap-2.5">
           <label htmlFor="kat" className="font-semibold">
             Kategori

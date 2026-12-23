@@ -70,6 +70,7 @@ export interface Config {
     laporan: Laporan;
     penerima: Penerima;
     usaha: Usaha;
+    merchandise: Merchandise;
     galeri: Galeri;
     pengurus: Pengurus;
     media: Media;
@@ -85,6 +86,7 @@ export interface Config {
     laporan: LaporanSelect<false> | LaporanSelect<true>;
     penerima: PenerimaSelect<false> | PenerimaSelect<true>;
     usaha: UsahaSelect<false> | UsahaSelect<true>;
+    merchandise: MerchandiseSelect<false> | MerchandiseSelect<true>;
     galeri: GaleriSelect<false> | GaleriSelect<true>;
     pengurus: PengurusSelect<false> | PengurusSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -187,18 +189,32 @@ export interface Dokumen {
   focalY?: number | null;
 }
 /**
- * Hanya penerima yang dicentang "Izin publikasi" yang tampil di website.
+ * Jangan tulis nama asli, NIM, atau asal daerah. Pakai sebutan seperti "Mahasiswa 1".
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "penerima".
  */
 export interface Penerima {
   id: number;
-  nama: string;
-  jenis: 'dana' | 'laptop' | 'sarana' | 'lainnya';
-  tanggal: string;
   /**
-   * Contoh: Pinjaman sampai beasiswa cair
+   * Contoh: Mahasiswa 1, Mahasiswi 2
+   */
+  nama: string;
+  /**
+   * Contoh: FTSPK
+   */
+  fakultas?: string | null;
+  /**
+   * Angka kecil tampil di atas.
+   */
+  urutan?: number | null;
+  status: 'lolos' | 'mundur' | 'tidak-lolos';
+  /**
+   * Satu bantuan per baris. Kosongkan jika status Mundur atau Tidak lolos.
+   */
+  jenisBantuan?: string | null;
+  /**
+   * Satu poin per baris. Hindari detail yang bisa mengenali mahasiswa.
    */
   keterangan?: string | null;
   izinPublikasi?: boolean | null;
@@ -263,6 +279,35 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * Produk merchandise KOMITS 2025. Pembeli memesan lewat WhatsApp panitia.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "merchandise".
+ */
+export interface Merchandise {
+  id: number;
+  nama: string;
+  /**
+   * Contoh: Rp85.000
+   */
+  harga: string;
+  /**
+   * Bahan, ukuran, atau warna yang tersedia.
+   */
+  deskripsi?: string | null;
+  /**
+   * Sebaiknya foto persegi.
+   */
+  foto?: (number | null) | Media;
+  tampil?: boolean | null;
+  /**
+   * Angka kecil tampil lebih dulu.
+   */
+  urutan?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Foto kegiatan di Beranda. Hanya 4 foto dengan urutan terkecil yang tampil; foto urutan 1 tampil paling besar.
@@ -381,6 +426,10 @@ export interface PayloadLockedDocument {
         value: number | Usaha;
       } | null)
     | ({
+        relationTo: 'merchandise';
+        value: number | Merchandise;
+      } | null)
+    | ({
         relationTo: 'galeri';
         value: number | Galeri;
       } | null)
@@ -462,8 +511,10 @@ export interface LaporanSelect<T extends boolean = true> {
  */
 export interface PenerimaSelect<T extends boolean = true> {
   nama?: T;
-  jenis?: T;
-  tanggal?: T;
+  fakultas?: T;
+  urutan?: T;
+  status?: T;
+  jenisBantuan?: T;
   keterangan?: T;
   izinPublikasi?: T;
   updatedAt?: T;
@@ -482,6 +533,20 @@ export interface UsahaSelect<T extends boolean = true> {
   flyer?: T;
   aktif?: T;
   tayangSampai?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "merchandise_select".
+ */
+export interface MerchandiseSelect<T extends boolean = true> {
+  nama?: T;
+  harga?: T;
+  deskripsi?: T;
+  foto?: T;
+  tampil?: T;
+  urutan?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -717,6 +782,10 @@ export interface Pengaturan {
    */
   googleFormUrl?: string | null;
   /**
+   * Awali dengan 62. Kosongkan untuk memakai nomor WhatsApp kontak resmi.
+   */
+  waMerchandise?: string | null;
+  /**
    * Contoh: Rp50.000
    */
   biayaIklan?: string | null;
@@ -791,6 +860,7 @@ export interface PengaturanSelect<T extends boolean = true> {
         id?: T;
       };
   googleFormUrl?: T;
+  waMerchandise?: T;
   biayaIklan?: T;
   updatedAt?: T;
   createdAt?: T;

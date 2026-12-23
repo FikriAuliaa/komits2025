@@ -30,7 +30,7 @@ export function Header() {
         <Container className="flex flex-wrap items-stretch justify-between">
           <button
             type="button"
-            className="my-1 flex min-h-11 items-center gap-2.5 rounded-sm px-2 text-[15px] font-semibold text-white hover:bg-biru-tua active:bg-[#001f42] md:hidden"
+            className="my-1 flex min-h-11 items-center gap-2.5 rounded-sm px-2 text-[15px] font-semibold text-white hover:bg-biru-tua active:bg-biru-gelap md:hidden"
             aria-expanded={buka}
             aria-controls="menu-utama"
             onClick={() => setBukaDi(buka ? null : pathname)}
@@ -54,8 +54,8 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={aktif ? 'page' : undefined}
-                    className={`block px-4 py-[14px] text-[15px] font-semibold text-white no-underline hover:bg-biru-tua hover:text-white ${
-                      aktif ? 'bg-biru-tua shadow-[inset_0_-3px_0_#E6B120]' : ''
+                    className={`block px-4 py-[14px] md:px-3 lg:px-4 text-[15px] font-semibold text-white no-underline hover:bg-biru-tua hover:text-white ${
+                      aktif ? 'bg-biru-tua shadow-[inset_0_-3px_0_var(--color-kuning)]' : ''
                     }`}
                   >
                     {item.label}
@@ -66,8 +66,8 @@ export function Header() {
           </ul>
 
           <Link
-            href="/#donasi"
-            className="my-1.5 flex min-h-11 items-center self-center rounded-sm bg-kuning px-[18px] py-2 text-[15px] font-bold text-biru-tua no-underline hover:bg-[#d9a41a] hover:text-biru-tua desktop:min-h-0"
+            href="/donasi"
+            className="my-1.5 flex min-h-11 items-center self-center rounded-sm bg-kuning px-[18px] py-2 text-[15px] font-bold text-biru-tua no-underline hover:bg-kuning-tua hover:text-biru-tua desktop:min-h-0"
           >
             Donasi
           </Link>

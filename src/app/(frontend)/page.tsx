@@ -16,7 +16,7 @@ export default async function BerandaPage() {
     getPengaturan(),
     getRingkasan(),
     getLaporan(2),
-    getPenerima(3),
+    getPenerima(3, true),
     getGaleri(4),
     getUsaha(5),
   ])

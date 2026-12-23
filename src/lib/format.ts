@@ -36,8 +36,16 @@ export function formatWa(nomor62: string | null | undefined) {
   return lokal.replace(/^(\d{4})(\d{4})(\d+)$/, '$1-$2-$3')
 }
 
-export function waLink(nomor62: string) {
-  return `https://wa.me/${nomor62}`
+export function waLink(nomor62: string, pesan?: string) {
+  return `https://wa.me/${nomor62}${pesan ? `?text=${encodeURIComponent(pesan)}` : ''}`
+}
+
+/** Teks banyak baris dari admin menjadi daftar poin; tanda "-" atau "•" di awal baris dibuang. */
+export function poin(teks: string | null | undefined) {
+  return (teks ?? '')
+    .split('\n')
+    .map((b) => b.replace(/^[\s\-•·]+/, '').trim())
+    .filter(Boolean)
 }
 
 export function instagramLink(username: string) {

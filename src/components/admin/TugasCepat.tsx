@@ -17,8 +17,9 @@ export async function TugasCepat({ payload, user }: ServerProps) {
   const tugas: Tugas[] = [
     { judul: 'Tambah laporan donasi', ket: 'Unggah PDF laporan pemasukan dan pengeluaran.', href: `${admin}/collections/laporan/create` },
     { judul: 'Ubah dana terkumpul', ket: 'Angka di Beranda dan halaman Laporan Donasi.', href: `${admin}/globals/ringkasan-dana` },
-    { judul: 'Tambah penerima bantuan', ket: 'Tampil di website hanya bila izin publikasi dicentang.', href: `${admin}/collections/penerima/create` },
+    { judul: 'Tambah penerima bantuan', ket: 'Pakai sebutan seperti "Mahasiswa 1", tanpa nama asli.', href: `${admin}/collections/penerima/create` },
     { judul: 'Tambah usaha OTM', ket: 'Nama usaha, nomor WhatsApp, dan flyer.', href: `${admin}/collections/usaha/create` },
+    { judul: 'Tambah merchandise', ket: 'Nama, harga, dan foto produk.', href: `${admin}/collections/merchandise/create` },
     { judul: 'Foto galeri kegiatan', ket: 'Beranda menampilkan 4 foto dengan urutan terkecil.', href: `${admin}/collections/galeri` },
     { judul: 'Rekening, QRIS, dan kontak', ket: 'Juga link Google Form dan biaya pasang flyer.', href: `${admin}/globals/pengaturan` },
   ]

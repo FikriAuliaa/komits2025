@@ -67,11 +67,29 @@ Angka ini tampil di Beranda dan halaman Laporan Donasi.
 
 1. Di menu kiri, pilih **Penerima Bantuan**.
 2. Tekan **Buat Baru**.
-3. Isi **Nama atau inisial**, pilih **Jenis bantuan**, dan pilih **Tanggal**.
-4. Isi **Keterangan** bila perlu, contoh: `Pinjaman sampai beasiswa cair`.
-5. Centang **Izin publikasi** **hanya jika** penerima sudah setuju namanya ditampilkan.
-   Tanpa centang, data tersimpan tetapi **tidak tampil** di website.
-6. Tekan **Simpan**.
+3. Isi **Sebutan** tanpa identitas, contoh: `Mahasiswa 10`. **Jangan** tulis nama asli, NIM, jurusan, atau asal daerah.
+4. Isi **Fakultas** (contoh: `FTSPK`) dan **No. urut** (angka kecil tampil di atas).
+5. Pilih **Status verifikasi**: Lolos, Mundur, atau Tidak lolos.
+6. Isi **Jenis bantuan**, satu bantuan per baris (tekan Enter untuk baris baru). Kosongkan jika Mundur atau Tidak lolos.
+7. Isi **Keterangan** bila perlu, satu poin per baris.
+8. Pastikan **Tampilkan di website** tercentang, lalu tekan **Simpan**.
+
+Untuk menyembunyikan satu data tanpa menghapusnya, hilangkan centang **Tampilkan di website**.
+
+---
+
+## 4b. Menambah merchandise
+
+Siapkan foto produk, sebaiknya persegi (JPG atau PNG).
+
+1. Di menu kiri, pilih **Merchandise**, lalu tekan **Buat Baru**.
+2. Isi **Nama produk** dan **Harga**, contoh: `Rp85.000`.
+3. Isi **Deskripsi singkat** bila perlu: bahan, ukuran, atau warna.
+4. Di **Foto produk**, tekan **Buat Baru**, pilih foto, lalu **Simpan** di jendela kecil.
+5. Isi **Urutan** (angka kecil tampil lebih dulu), lalu tekan **Simpan**.
+
+Pembeli menekan **Pesan via WhatsApp** dan pesannya langsung berisi nama dan harga produk.
+Pesan masuk ke **Nomor WhatsApp pemesanan merchandise** di **Pengaturan Situs**. Jika kosong, ke nomor WhatsApp kontak resmi.
 
 ---
 
@@ -134,9 +152,10 @@ Semua ada di satu tempat:
 2. Ubah yang perlu:
    - **Kontak resmi**: nomor WhatsApp (diawali `62`), email, akun Instagram (tanpa `@`).
    - **Rekening donasi**: nama bank, nomor rekening (angka saja), atas nama.
-   - **Gambar QRIS**: unggah gambar QRIS dari bank.
+   - **Gambar QRIS**: unggah gambar QRIS (poster QRIS dari folder Drive juga bisa). Tampil besar di halaman Donasi.
    - **Nomor konfirmasi donasi**: tekan **Tambah Nomor** untuk menambah orang; tekan ikon titik tiga lalu **Hapus** untuk menghapus.
-   - **Link Google Form pengajuan bantuan**: tempel link dari Google Form (diawali `https://`).
+   - **Link Google Form pengajuan bantuan**: tempel link dari Google Form (diawali `https://`). Tombolnya ada di halaman Pengajuan Bantuan.
+   - **Nomor WhatsApp pemesanan merchandise** (opsional): diawali `62`.
    - **Biaya pasang flyer Usaha OTM per bulan**: contoh `Rp50.000`.
 3. Tekan **Simpan**.
 
@@ -164,6 +183,12 @@ isi kata sandi baru, lalu **Simpan**.
 - **Struktur Pengurus** (menu kiri): satu baris per jabatan. Di kolom **Nama**, tulis satu nama per baris.
   **Urutan** menentukan posisi di tabel (angka kecil di atas).
 - **Tentang Kami** (menu kiri): latar belakang, visi, dan misi.
+
+### Mengubah tulisan Tentang Kami
+
+1. Di menu kiri, pilih **Tentang Kami**.
+2. Ganti isi **Latar belakang** dan **Visi**. Untuk **Misi**, tekan **Tambah** untuk poin baru, atau ikon titik tiga lalu **Hapus** untuk menghapus poin.
+3. Tekan **Simpan**, lalu buka halaman Tentang Kami di website untuk memeriksa.
 
 ---
 

@@ -2,6 +2,7 @@
 # Mengisi data awal (seed + import-legacy) ke database & storage di VPS, dijalankan dari LAPTOP.
 #
 #   bash deploy/seed-vps.sh root@203.0.113.10        # atau user lain yang bisa membaca /opt/komits2025/.env
+#   SKRIP=isi-penerima bash deploy/seed-vps.sh root@203.0.113.10   # hanya menjalankan satu skrip npm
 #
 # Cara kerja: membuka SSH tunnel ke Postgres & storage di VPS (port hanya terbuka untuk localhost VPS),
 # membaca kredensial dari /opt/komits2025/.env di VPS, lalu menjalankan npm run seed & import-legacy.
@@ -40,8 +41,13 @@ S3_FORCE_PATH_STYLE=true
 export PAYLOAD_SECRET NEXT_PUBLIC_SERVER_URL DATABASE_URL S3_BUCKET S3_REGION S3_ENDPOINT \
   S3_ACCESS_KEY_ID S3_SECRET_ACCESS_KEY S3_FORCE_PATH_STYLE
 
-echo "==> Seed"
-npm run seed
-echo "==> Import PDF & flyer dari situs lama"
-npm run import-legacy
+if [ -n "${SKRIP:-}" ]; then
+  echo "==> npm run $SKRIP"
+  npm run "$SKRIP"
+else
+  echo "==> Seed"
+  npm run seed
+  echo "==> Import PDF & flyer dari situs lama"
+  npm run import-legacy
+fi
 echo "==> Selesai"

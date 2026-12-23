@@ -2,27 +2,25 @@ import type { CollectionConfig } from 'payload'
 
 import { isLoggedIn } from '../access'
 
-export const JENIS_BANTUAN = [
-  { label: 'Dana', value: 'dana' },
-  { label: 'Laptop', value: 'laptop' },
-  { label: 'Sarana belajar', value: 'sarana' },
-  { label: 'Lainnya', value: 'lainnya' },
+export const STATUS_VERIFIKASI = [
+  { label: 'Lolos', value: 'lolos' },
+  { label: 'Mundur', value: 'mundur' },
+  { label: 'Tidak lolos', value: 'tidak-lolos' },
 ] as const
 
 export const PenerimaBantuan: CollectionConfig = {
   slug: 'penerima',
   labels: { singular: 'Penerima Bantuan', plural: 'Penerima Bantuan' },
-  defaultSort: '-tanggal',
+  defaultSort: 'urutan',
   admin: {
     hideAPIURL: true,
     preview: () => '/penerima',
     useAsTitle: 'nama',
-    defaultColumns: ['nama', 'jenis', 'tanggal', 'izinPublikasi'],
+    defaultColumns: ['urutan', 'nama', 'fakultas', 'status', 'izinPublikasi'],
     group: 'Isi website',
-    description: 'Hanya penerima yang dicentang "Izin publikasi" yang tampil di website.',
+    description: 'Jangan tulis nama asli, NIM, atau asal daerah. Pakai sebutan seperti "Mahasiswa 1".',
   },
   access: {
-    // Pengunjung hanya melihat penerima yang sudah memberi izin.
     read: ({ req }) => (req.user ? true : { izinPublikasi: { equals: true } }),
     create: isLoggedIn,
     update: isLoggedIn,
@@ -30,45 +28,54 @@ export const PenerimaBantuan: CollectionConfig = {
   },
   fields: [
     {
-      name: 'nama',
-      type: 'text',
-      label: 'Nama atau inisial',
-      required: true,
-    },
-    {
       type: 'row',
       fields: [
         {
-          name: 'jenis',
-          type: 'select',
-          label: 'Jenis bantuan',
+          name: 'nama',
+          type: 'text',
+          label: 'Sebutan (tanpa identitas)',
           required: true,
-          options: [...JENIS_BANTUAN],
-          admin: { width: '50%' },
+          admin: { width: '50%', description: 'Contoh: Mahasiswa 1, Mahasiswi 2' },
         },
         {
-          name: 'tanggal',
-          type: 'date',
-          label: 'Tanggal',
-          required: true,
-          admin: {
-            width: '50%',
-            date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' },
-          },
+          name: 'fakultas',
+          type: 'text',
+          label: 'Fakultas',
+          admin: { width: '25%', description: 'Contoh: FTSPK' },
+        },
+        {
+          name: 'urutan',
+          type: 'number',
+          label: 'No. urut',
+          admin: { width: '25%', description: 'Angka kecil tampil di atas.' },
         },
       ],
     },
     {
+      name: 'status',
+      type: 'select',
+      label: 'Status verifikasi',
+      required: true,
+      defaultValue: 'lolos',
+      options: [...STATUS_VERIFIKASI],
+    },
+    {
+      name: 'jenisBantuan',
+      type: 'textarea',
+      label: 'Jenis bantuan',
+      admin: { description: 'Satu bantuan per baris. Kosongkan jika status Mundur atau Tidak lolos.' },
+    },
+    {
       name: 'keterangan',
-      type: 'text',
+      type: 'textarea',
       label: 'Keterangan (opsional)',
-      admin: { description: 'Contoh: Pinjaman sampai beasiswa cair' },
+      admin: { description: 'Satu poin per baris. Hindari detail yang bisa mengenali mahasiswa.' },
     },
     {
       name: 'izinPublikasi',
       type: 'checkbox',
-      label: 'Izin publikasi: penerima setuju namanya ditampilkan di website',
-      defaultValue: false,
+      label: 'Tampilkan di website',
+      defaultValue: true,
     },
   ],
 }

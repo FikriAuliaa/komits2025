@@ -23,7 +23,6 @@ type LegacyShop = {
   categories?: string
   note?: string
 }
-type LegacyBeneficiary = { name: string; type: string; date: string; note?: string }
 type LegacySummary = { collectedDonation: string; lastUpdated: string }
 
 // Nama periode resmi dari brief, berdasarkan tanggal unggah.
@@ -151,30 +150,7 @@ for (const s of shops) {
   }
 }
 
-// Penerima (hanya jika kosong)
-const { totalDocs: jumlahPenerima } = await payload.count({ collection: 'penerima', overrideAccess: true })
-if (jumlahPenerima === 0) {
-  log('Penerima bantuan…')
-  const jenisMap: Record<string, 'dana' | 'laptop' | 'sarana' | 'lainnya'> = {
-    dana: 'dana',
-    laptop: 'laptop',
-    'sarana belajar': 'sarana',
-  }
-  for (const b of await getJson<LegacyBeneficiary[]>('beneficiaries')) {
-    await payload.create({
-      collection: 'penerima',
-      data: {
-        nama: b.name,
-        jenis: jenisMap[b.type.toLowerCase()] || 'lainnya',
-        tanggal: tgl(b.date),
-        keterangan: b.note || '',
-        // Sudah tampil publik di situs lama.
-        izinPublikasi: true,
-      },
-    })
-    log(`  dibuat: ${b.name}`)
-  }
-}
+// Penerima tidak diimpor: data situs lama memakai nama asli. Lihat scripts/isi-penerima.ts.
 
 // Ringkasan dana (hanya jika kosong)
 const ringkasan = await payload.findGlobal({ slug: 'ringkasan-dana', depth: 0 })

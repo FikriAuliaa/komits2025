@@ -1,10 +1,10 @@
 // Tampilan admin KOMITS, mengikuti warna dan font website utama.
 
-$biru: #003a79;
-$biru-tua: #002b5c;
-$kuning: #e6b120;
-$biru-muda: #f2f7fc;
-$biru-pucat: #e3eef9;
+$biru: #0078bf;
+$biru-tua: #005c94;
+$kuning: #fff000;
+$biru-muda: #eef6fb;
+$biru-pucat: #dcedf7;
 $garis: #d9dee5;
 $teks: #1f2937;
 $teks-2: #5b6472;
@@ -75,7 +75,7 @@ h3 {
 }
 
 a:not(.btn) {
-  color: $biru;
+  color: $biru-tua;
 }
 
 // Tombol utama (Simpan) dan tombol Buat Baru memakai biru KOMITS.
@@ -139,7 +139,7 @@ a:not(.btn) {
     text-decoration: none;
 
     &:hover {
-      background: #d9a41a;
+      background: #e6d800;
     }
   }
 

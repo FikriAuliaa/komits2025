@@ -2,13 +2,10 @@ import Link from 'next/link'
 
 import { LaptopHatiKecil } from '@/components/illustrations'
 import { Container } from '@/components/layout/Container'
-import { JENIS_BANTUAN } from '@/collections/PenerimaBantuan'
 import type { Laporan, Penerima, RingkasanDana } from '@/payload-types'
-import { formatRupiah, tanggalPanjang, tanggalPendek } from '@/lib/format'
+import { formatRupiah, poin, tanggalPanjang } from '@/lib/format'
 import { linkLaporan } from '@/lib/laporan'
 
-const labelJenis = (v: string) => JENIS_BANTUAN.find((j) => j.value === v)?.label ?? v
-const kecilAwal = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
 
 export function LaporanPenerima({
   ringkasan,
@@ -74,16 +71,18 @@ export function LaporanPenerima({
           >
             <LaptopHatiKecil className="w-[52px] flex-none" />
             <div>
-              <strong>{p.nama}</strong> · {labelJenis(p.jenis)}
-              <br />
-              <span className="text-[14px] text-[#6B7280]">
-                {tanggalPendek(p.tanggal)}
-                {p.keterangan ? ` · ${kecilAwal(p.keterangan)}` : ''}
-              </span>
+              <strong>{p.nama}</strong>
+              {p.fakultas ? ` · ${p.fakultas}` : ''}
+              {poin(p.jenisBantuan)[0] && (
+                <>
+                  <br />
+                  <span className="text-[14px] text-[#6B7280]">{poin(p.jenisBantuan)[0]}</span>
+                </>
+              )}
             </div>
           </div>
         ))}
-        <p className="mt-2.5 text-[14px] text-[#6B7280]">Nama ditampilkan dengan izin penerima.</p>
+        <p className="mt-2.5 text-[14px] text-[#6B7280]">Identitas penerima tidak ditampilkan.</p>
         <Link href="/penerima" className="target-sentuh mt-1.5 inline-block py-1 font-semibold">
           Lihat semua ›
         </Link>

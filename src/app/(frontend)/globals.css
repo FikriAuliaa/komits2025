@@ -11,14 +11,20 @@
 @theme {
   --font-sans: var(--font-source-sans), 'Source Sans 3', system-ui, sans-serif;
 
-  --color-biru: #003a79;
-  --color-biru-tua: #002b5c;
-  --color-kuning: #e6b120;
+  /* Palet logo ITS: biru #0078BF, biru muda #82C1E2, kuning #FFF000, garis #2C2C2A. */
+  --color-biru: #0078bf;
+  --color-biru-tua: #005c94; /* hover dan teks tautan kecil (7,1:1 di putih) */
+  --color-biru-gelap: #004a78;
+  --color-biru-langit: #82c1e2;
+  --color-kuning: #fff000;
+  --color-kuning-tua: #e6d800;
+  --color-kuning-muda: #fffbcc;
+  --color-kuning-garis: #ede38a;
   --color-merah-logo: #d65347;
   --color-hijau-logo: #24976a;
   --color-hijau-wa: #1e8c5a;
-  --color-biru-muda: #f2f7fc;
-  --color-biru-pucat: #e3eef9;
+  --color-biru-muda: #eef6fb;
+  --color-biru-pucat: #dcedf7;
   --color-abu: #f7f8fa;
   --color-abu-2: #f3f5f8;
   --color-garis: #d9dee5;
@@ -26,7 +32,7 @@
   --color-teks: #1f2937;
   --color-teks-2: #5b6472;
   --color-teks-3: #4b5563;
-  --color-footer: #1f2a37;
+  --color-footer: #2c2c2a;
   --color-footer-teks: #c8d0da;
 
   --radius-sm: 3px;
@@ -60,7 +66,7 @@
     background: #ffffff;
   }
   a {
-    color: var(--color-biru);
+    color: var(--color-biru-tua);
     text-decoration: underline;
     text-underline-offset: 2px;
   }

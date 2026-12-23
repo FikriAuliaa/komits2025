@@ -10,6 +10,8 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { DATA_PENERIMA } from './data-penerima'
+
 /** Tanggal (YYYY-MM-DD) disimpan pukul 12.00 UTC agar tidak bergeser zona waktu. */
 const tgl = (ymd: string) => `${ymd}T12:00:00.000Z`
 
@@ -99,15 +101,7 @@ await isiCollectionJikaKosong('pengurus', [
   },
 ].map((row, i) => ({ ...row, urutan: (i + 1) * 10 })))
 
-await isiCollectionJikaKosong('penerima', [
-  {
-    nama: 'Novi',
-    jenis: 'laptop',
-    tanggal: tgl('2025-11-01'),
-    keterangan: 'Pinjaman sampai beasiswa cair',
-    izinPublikasi: true,
-  },
-])
+await isiCollectionJikaKosong('penerima', DATA_PENERIMA)
 
 await isiCollectionJikaKosong('usaha', [
   // Urutan dibuat dari yang terakhir agar urutan tampil (terbaru dulu) sama dengan mockup.

@@ -10,15 +10,15 @@ const tombol =
 export function HalamanGagal({ retry }: { retry: () => void }) {
   return (
     <Container className="py-20">
-      <h1 className="text-[30px] font-bold text-biru">Halaman gagal dimuat</h1>
+      <h1 className="text-[30px] font-bold text-biru-tua">Halaman gagal dimuat</h1>
       <p className="mt-2 text-teks-3">
         Ada gangguan di server kami. Tekan Coba lagi, atau buka kembali beberapa menit lagi.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" onClick={() => retry()} className={`${tombol} bg-biru text-white hover:bg-biru-tua active:bg-[#001f42]`}>
+        <button type="button" onClick={() => retry()} className={`${tombol} bg-biru text-white hover:bg-biru-tua active:bg-biru-gelap`}>
           Coba lagi
         </button>
-        <Link href="/" className={`${tombol} border border-biru text-biru hover:bg-biru-muda hover:text-biru`}>
+        <Link href="/" className={`${tombol} border border-biru-tua text-biru-tua hover:bg-biru-muda hover:text-biru`}>
           Kembali ke Beranda
         </Link>
       </div>

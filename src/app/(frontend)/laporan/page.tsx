@@ -52,7 +52,7 @@ export default async function LaporanPage() {
           </>
         }
       >
-        <p className="border border-[#F0D58A] bg-[#FFF7E0] px-3.5 py-2.5 text-[15px]">
+        <p className="border border-kuning-garis bg-kuning-muda px-3.5 py-2.5 text-[15px]">
           <strong>Update terakhir:</strong> {tanggalPanjang(ringkasan.tanggalUpdate)}
         </p>
         <p className="mt-4">Laporan pemasukan dan pengeluaran donasi diunggah setiap bulan dalam format PDF.</p>

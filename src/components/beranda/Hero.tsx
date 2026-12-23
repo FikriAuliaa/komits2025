@@ -15,18 +15,18 @@ export function Hero({ data }: { data: Beranda }) {
     <section className="relative bg-biru-muda">
       <Container className="flex flex-wrap items-center gap-x-12 gap-y-6 pt-12 pb-[72px]">
         <div className="min-w-0 flex-[1_1_440px]">
-          <h1 className="text-[clamp(32px,4vw,46px)] leading-[1.15] font-bold text-biru">{data.judulHero}</h1>
+          <h1 className="text-[clamp(32px,4vw,46px)] leading-[1.15] font-bold text-biru-tua">{data.judulHero}</h1>
           <p className="mt-4 max-w-[500px] text-[18px] text-[#374151]">{data.subjudulHero}</p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href="#donasi"
-              className="rounded-[4px] bg-kuning px-6 py-[13px] font-bold text-biru-tua no-underline hover:bg-[#d9a41a] hover:text-biru-tua"
+            <Link
+              href="/donasi"
+              className="rounded-[4px] bg-kuning px-6 py-[13px] font-bold text-biru-tua no-underline hover:bg-kuning-tua hover:text-biru-tua"
             >
               Donasi sekarang
-            </a>
+            </Link>
             <Link
-              href="/penerima"
-              className="rounded-[4px] border-[1.5px] border-biru px-[22px] py-[11.5px] font-bold text-biru no-underline hover:bg-white"
+              href="/pengajuan"
+              className="rounded-[4px] border-[1.5px] border-biru-tua px-[22px] py-[11.5px] font-bold text-biru-tua no-underline hover:bg-white"
             >
               Ajukan bantuan
             </Link>

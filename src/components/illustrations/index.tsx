@@ -5,11 +5,11 @@ import type { SVGProps } from 'react'
 type P = SVGProps<SVGSVGElement>
 const base = { 'aria-hidden': true, focusable: false } as const
 
-const B = '#003A79' // biru garis
-const K = '#E6B120' // kuning
+const B = '#0078BF' // biru garis
+const K = '#FFF000' // kuning
 const M = '#D65347' // merah logo
 const H = '#24976A' // hijau logo
-const PU = '#E3EEF9' // isian biru pucat
+const PU = '#82C1E2' // isian biru pucat
 
 /** Amplop + koin Rp (Bantuan finansial) */
 export function AmplopKoin(props: P) {

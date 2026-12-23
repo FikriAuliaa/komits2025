@@ -118,6 +118,13 @@ export const PengaturanSitus: GlobalConfig = {
         !value || /^https?:\/\//.test(String(value)) ? true : 'Link harus diawali https://',
     },
     {
+      name: 'waMerchandise',
+      type: 'text',
+      label: 'Nomor WhatsApp pemesanan merchandise (opsional)',
+      admin: { description: 'Awali dengan 62. Kosongkan untuk memakai nomor WhatsApp kontak resmi.' },
+      validate: validasiWa,
+    },
+    {
       name: 'biayaIklan',
       type: 'text',
       label: 'Biaya pasang flyer Usaha OTM per bulan',
