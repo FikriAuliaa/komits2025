@@ -102,8 +102,13 @@ jobs:
           printf 'Host vps\n  HostName %s\n  User %s\n  Port %s\n  IdentityFile ~/.ssh/deploy_key\n  IdentitiesOnly yes\n' \
             "$VPS_HOST" "$VPS_USER" "$VPS_PORT" > ~/.ssh/config
 
-      - name: Salin docker-compose.prod.yml
-        run: scp docker-compose.prod.yml vps:"$APP_DIR/"
+      - name: Salin docker-compose.prod.yml dan skrip operasional
+        run: |
+          scp docker-compose.prod.yml vps:"$APP_DIR/"
+          ssh vps "mkdir -p '$APP_DIR/bin'"
+          scp deploy/lib-operasional.sh deploy/backup.sh deploy/pulihkan.sh deploy/daftar-backup.sh \
+            deploy/cek-server.sh deploy/pasang-operasional.sh vps:"$APP_DIR/bin/"
+          ssh vps "chmod +x '$APP_DIR'/bin/*.sh"
 
       - name: Login GHCR di VPS
         env:
@@ -118,6 +123,14 @@ jobs:
           export APP_IMAGE
           trap 'docker logout ghcr.io >/dev/null' EXIT
           docker network inspect web >/dev/null 2>&1 || docker network create web
+
+          # Backup sebelum versi baru (migrasi database berjalan saat start). Gagal = deploy dibatalkan.
+          if [ -f operasional.env ]; then
+            bin/backup.sh sebelum-deploy
+          else
+            echo "::warning::Backup otomatis belum dipasang (docs/backup-dan-migrasi.md). Deploy tanpa backup."
+          fi
+
           docker compose -f docker-compose.prod.yml pull
           docker compose -f docker-compose.prod.yml up -d --remove-orphans
           # Hapus image lama yang tidak dipakai container mana pun.
@@ -127,6 +140,10 @@ jobs:
           for i in $(seq 1 30); do
             if docker compose -f docker-compose.prod.yml exec -T app wget -q -O /dev/null http://127.0.0.1:3000/; then
               echo "Aplikasi berjalan: $APP_IMAGE"
+              # Isi cache halaman agar pengunjung pertama tidak menunggu render.
+              for p in /tentang /laporan /penerima /donasi /pengajuan /usaha /merchandise; do
+                docker compose -f docker-compose.prod.yml exec -T app wget -q -O /dev/null "http://127.0.0.1:3000$p" || true
+              done
               exit 0
             fi
             sleep 3

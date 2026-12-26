@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { connection } from 'next/server'
 
 import { getPengaturan } from '@/lib/data'
 import { formatWa, instagramLink, waLink } from '@/lib/format'
@@ -9,8 +8,6 @@ import { Container } from './Container'
 import { MENU } from './nav'
 
 export async function Footer() {
-  // Selalu dirender saat diminta (data kontak dari CMS), tidak saat build.
-  await connection()
   const { kontak } = await getPengaturan()
   const linkCls = 'block py-2.5 text-footer-teks no-underline hover:text-white hover:underline desktop:py-0'
 

@@ -6,8 +6,16 @@
 # HTTPS (port 80/443) ditangani Caddy bersama dari repo FikriAuliaa/server-proxy (/opt/proxy),
 # yang meneruskan domain ke service app lewat network Docker "web" (alias komits-app).
 
+# Log tiap kontainer dibatasi 3 x 10 MB agar disk tidak penuh.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '3'
+
 services:
   app:
+    logging: *logging
     image: ${APP_IMAGE:-ghcr.io/fikriauliaa/komits2025:latest}
     env_file: .env
     environment:
@@ -23,9 +31,13 @@ services:
       web:
         aliases:
           - komits-app
+    volumes:
+      # Hasil resize next/image tetap ada setelah deploy.
+      - imagecache:/app/.next/cache/images
     restart: unless-stopped
 
   postgres:
+    logging: *logging
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
@@ -44,6 +56,7 @@ services:
     restart: unless-stopped
 
   storage:
+    logging: *logging
     image: chrislusf/seaweedfs:latest
     command: server -dir=/data -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json -master.volumeSizeLimitMB=1024
     ports:
@@ -54,6 +67,7 @@ services:
     restart: unless-stopped
 
   storage-init:
+    logging: *logging
     image: chrislusf/seaweedfs:latest
     depends_on:
       - storage
@@ -71,6 +85,7 @@ services:
 volumes:
   pgdata:
   storagedata:
+  imagecache:
 
 networks:
   web:

@@ -24,7 +24,7 @@ ENV PAYLOAD_SECRET=$PAYLOAD_SECRET \
     DATABASE_URL=$DATABASE_URL \
     NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL \
     NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
-RUN npm run build
+RUN npm run build && node scripts/buang-halaman-build.mjs
 
 # 3. Runtime
 FROM base AS runner
@@ -38,6 +38,8 @@ RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+# Cache gambar next/image; di produksi dipasang volume agar tidak hilang saat deploy.
+RUN mkdir -p .next/cache/images && chown -R nextjs:nodejs .next/cache
 
 USER nextjs
 EXPOSE 3000

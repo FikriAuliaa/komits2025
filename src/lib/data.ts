@@ -1,5 +1,5 @@
 import config from '@payload-config'
-import { getPayload } from 'payload'
+import { getPayload, type Payload } from 'payload'
 import { cache } from 'react'
 
 import type { Beranda, Pengaturan, RingkasanDana, Tentang } from '@/payload-types'
@@ -7,7 +7,16 @@ import type { Beranda, Pengaturan, RingkasanDana, Tentang } from '@/payload-type
 // Semua query publik memakai overrideAccess: false agar aturan akses berlaku
 // (mis. penerima tanpa izin publikasi dan usaha nonaktif tidak ikut tampil).
 
-export const getClient = cache(async () => getPayload({ config }))
+// Image dibangun di CI tanpa database. Saat build, query mengembalikan data kosong;
+// halaman hasil build itu dibuang di Dockerfile sehingga versi aslinya dibuat saat pertama dibuka.
+const saatBuild = process.env.NEXT_PHASE === 'phase-production-build'
+const klienKosong = {
+  find: async () => ({ docs: [], totalDocs: 0 }),
+  findGlobal: async () => ({}),
+  count: async () => ({ totalDocs: 0 }),
+} as unknown as Payload
+
+export const getClient = cache(async () => (saatBuild ? klienKosong : getPayload({ config })))
 
 // Global yang belum pernah diisi (database baru, sebelum seed) diberi nilai kosong
 // agar halaman tetap tampil, bukan error.

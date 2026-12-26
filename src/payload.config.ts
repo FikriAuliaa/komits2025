@@ -20,6 +20,7 @@ import { Beranda } from './globals/Beranda'
 import { PengaturanSitus } from './globals/PengaturanSitus'
 import { RingkasanDana } from './globals/RingkasanDana'
 import { TentangKami } from './globals/TentangKami'
+import { denganRevalidasi, globalDenganRevalidasi } from './lib/revalidasi'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -54,8 +55,11 @@ export default buildConfig({
     supportedLanguages: { id },
     fallbackLanguage: 'id',
   },
-  collections: [Laporan, PenerimaBantuan, UsahaOtm, Merchandise, GaleriKegiatan, Pengurus, Media, Dokumen, Users],
-  globals: [RingkasanDana, Beranda, TentangKami, PengaturanSitus],
+  collections: [
+    ...[Laporan, PenerimaBantuan, UsahaOtm, Merchandise, GaleriKegiatan, Pengurus, Media, Dokumen].map(denganRevalidasi),
+    Users,
+  ],
+  globals: [RingkasanDana, Beranda, TentangKami, PengaturanSitus].map(globalDenganRevalidasi),
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

@@ -12,7 +12,8 @@ import { getLaporan, getPenerima, getRingkasan } from '@/lib/data'
 import { formatRupiah, tanggalPanjang, tanggalPendek } from '@/lib/format'
 import { linkLaporan } from '@/lib/laporan'
 
-export const dynamic = 'force-dynamic'
+// Halaman jadi disimpan; dibuat ulang tiap 5 menit atau saat admin menyimpan (lib/revalidasi.ts).
+export const revalidate = 300
 
 export const metadata: Metadata = metaHalaman(
   'Laporan Donasi',

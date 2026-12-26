@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdminUser, isLoggedIn } from '../access'
+import { cacheBerkas } from '../lib/cache-berkas'
 
 // File PDF (laporan keuangan).
 export const Dokumen: CollectionConfig = {
@@ -23,5 +24,6 @@ export const Dokumen: CollectionConfig = {
   fields: [],
   upload: {
     mimeTypes: ['application/pdf'],
+    modifyResponseHeaders: cacheBerkas,
   },
 }

@@ -114,6 +114,7 @@ deploy pertama: sampai akun pertama dibuat, siapa pun yang membuka `/admin` bisa
 | Update situs | `git push` ke `main` |
 | Deploy ulang tanpa perubahan kode | Actions → Deploy → Run workflow |
 | Lihat log aplikasi | `ssh root@IP_VPS "cd /opt/komits2025 && docker compose -f docker-compose.prod.yml logs -f app"` |
+| Perubahan data tidak langsung tampil | Halaman publik di-cache (ISR). Simpan dari panel admin langsung membuang cache; perubahan lewat skrip tampil paling lambat 5 menit |
 | Ubah konfigurasi server | edit `/opt/komits2025/.env`, lalu `docker compose -f docker-compose.prod.yml up -d` di folder itu |
 | Kembali ke versi sebelumnya | di VPS: `cd /opt/komits2025 && APP_IMAGE=ghcr.io/fikriauliaa/komits2025:<hash-commit> docker compose -f docker-compose.prod.yml up -d` (hash commit lihat di tab Actions). Bila image sudah terhapus, jalankan ulang workflow lama dari tab Actions → *Re-run all jobs* |
 
@@ -122,13 +123,8 @@ dengan skema baru. Backup dulu sebelum update besar.
 
 ### Backup
 
-```bash
-# Di VPS, folder /opt/komits2025
-docker compose -f docker-compose.prod.yml exec -T postgres pg_dump -U komits komits > backup-$(date +%F).sql
-docker run --rm -v komits2025_storagedata:/data -v "$PWD":/backup alpine tar czf /backup/storage-$(date +%F).tgz /data
-```
-
-Simpan salinannya di luar VPS (mis. `scp` ke laptop).
+Backup otomatis (tiap malam dan sebelum setiap deploy), pemulihan, pemantauan, dan pindah server:
+lihat [backup-dan-migrasi.md](backup-dan-migrasi.md).
 
 ---
 

@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdminUser, isLoggedIn } from '../access'
+import { cacheBerkas } from '../lib/cache-berkas'
 
 // Semua gambar: foto, flyer, QRIS.
 export const Media: CollectionConfig = {
@@ -33,5 +34,6 @@ export const Media: CollectionConfig = {
     mimeTypes: ['image/*'],
     // Foto dari HP diperkecil agar tidak terlalu besar.
     resizeOptions: { width: 2000, height: 2000, fit: 'inside', withoutEnlargement: true },
+    modifyResponseHeaders: cacheBerkas,
   },
 }

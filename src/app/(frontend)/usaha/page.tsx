@@ -12,7 +12,8 @@ import { getPengaturan, getUsaha } from '@/lib/data'
 import { waLink } from '@/lib/format'
 import { pathBerkas } from '@/lib/media'
 
-export const dynamic = 'force-dynamic'
+// Halaman jadi disimpan; dibuat ulang tiap 5 menit atau saat admin menyimpan (lib/revalidasi.ts).
+export const revalidate = 300
 
 export const metadata: Metadata = metaHalaman(
   'Usaha OTM',

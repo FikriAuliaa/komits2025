@@ -8,7 +8,8 @@ import { YangKamiLakukan } from '@/components/beranda/YangKamiLakukan'
 import { getBeranda, getGaleri, getLaporan, getPengaturan, getPenerima, getRingkasan, getUsaha } from '@/lib/data'
 import { instagramLink } from '@/lib/format'
 
-export const dynamic = 'force-dynamic'
+// Halaman jadi disimpan; dibuat ulang tiap 5 menit atau saat admin menyimpan (lib/revalidasi.ts).
+export const revalidate = 300
 
 export default async function BerandaPage() {
   const [beranda, pengaturan, ringkasan, laporan, penerima, galeri, usaha] = await Promise.all([
