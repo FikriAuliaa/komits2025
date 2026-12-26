@@ -13,7 +13,7 @@ export const Merchandise: CollectionConfig = {
     defaultColumns: ['nama', 'harga', 'stok', 'tampil', 'urutan'],
     group: 'Isi website',
     description:
-      'Produk merchandise KOMITS 2025. Pembeli memilih produk di website, lalu mengirim pesanan dan bukti transfer lewat WhatsApp panitia. Rekening dan QRIS sama dengan halaman Donasi (Pengaturan Situs).',
+      'Produk merchandise KOMITS 2025. Pembeli memilih produk di website, lalu mengirim pesanan dan bukti transfer lewat WhatsApp panitia. Rekening pembayarannya diatur di Pengaturan Situs, bagian Rekening pembayaran merchandise.',
   },
   access: {
     read: ({ req }) => (req.user ? true : { tampil: { equals: true } }),

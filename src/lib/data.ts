@@ -35,6 +35,18 @@ export const getPengaturan = cache(async () => {
       nomor: g.rekening?.nomor ?? '',
       atasNama: g.rekening?.atasNama ?? '',
     },
+    // Kosong berarti merchandise memakai rekening donasi.
+    rekeningMerchandise: g.rekeningMerchandise?.nomor
+      ? {
+          bank: g.rekeningMerchandise.bank ?? '',
+          nomor: g.rekeningMerchandise.nomor,
+          atasNama: g.rekeningMerchandise.atasNama ?? '',
+        }
+      : {
+          bank: g.rekening?.bank ?? '',
+          nomor: g.rekening?.nomor ?? '',
+          atasNama: g.rekening?.atasNama ?? '',
+        },
     konfirmasiDonasi: g.konfirmasiDonasi ?? [],
     kolomPenerima: {
       fakultas: g.kolomPenerima?.fakultas ?? true,

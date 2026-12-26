@@ -93,7 +93,7 @@ Siapkan foto produk, sebaiknya persegi (JPG atau PNG).
 6. **Stok** boleh dikosongkan. Isi `0` jika barang habis; produk tetap tampil dengan tanda **Stok habis** dan tidak bisa dibeli.
 7. Isi **Urutan** (angka kecil tampil lebih dulu), lalu tekan **Simpan**. Hapus centang **Tampil di website** untuk menyembunyikan produk tanpa menghapusnya.
 
-Pembeli memilih produk, ukuran, dan jumlah, lalu mengisi data di halaman **Keranjang**. QRIS dan rekening di halaman itu sama dengan halaman Donasi.
+Pembeli memilih produk, ukuran, dan jumlah, lalu mengisi data di halaman **Keranjang**. Pembayarannya lewat transfer bank (tanpa QRIS) ke **Rekening pembayaran merchandise** di **Pengaturan Situs**. Jika kosong, ke rekening donasi.
 Tombol **Kirim pesanan lewat WhatsApp** membuka pesan berisi kode pesanan, daftar barang, total, dan data pembeli. Pembeli melampirkan bukti transfer di chat tersebut.
 Pesan masuk ke **Nomor WhatsApp pemesanan merchandise** di **Pengaturan Situs**. Jika kosong, ke nomor WhatsApp kontak resmi. Ongkos kirim dikonfirmasi panitia lewat chat.
 
@@ -159,7 +159,8 @@ Semua ada di satu tempat:
 2. Ubah yang perlu:
    - **Kontak resmi**: nomor WhatsApp (diawali `62`), email, akun Instagram (tanpa `@`).
    - **Rekening donasi**: nama bank, nomor rekening (angka saja), atas nama.
-   - **Gambar QRIS**: unggah gambar QRIS (poster QRIS dari folder Drive juga bisa). Tampil besar di halaman Donasi.
+   - **Rekening pembayaran merchandise**: rekening tujuan transfer pembeli merchandise. Kosongkan untuk memakai rekening donasi.
+   - **Gambar QRIS**: unggah gambar QRIS (poster QRIS dari folder Drive juga bisa). Tampil besar di halaman Donasi (tidak dipakai untuk merchandise).
    - **Nomor konfirmasi donasi**: tekan **Tambah Nomor** untuk menambah orang; tekan ikon titik tiga lalu **Hapus** untuk menghapus.
    - **Link Google Form pengajuan bantuan**: tempel link dari Google Form (diawali `https://`). Tombolnya ada di halaman Pengajuan Bantuan.
    - **Nomor WhatsApp pemesanan merchandise** (opsional): diawali `62`.

@@ -15,7 +15,7 @@ export const revalidate = 300
 
 export const metadata: Metadata = metaHalaman(
   'Merchandise',
-  'Merchandise resmi KOMITS 2025. Pilih produk, bayar lewat QRIS atau transfer, lalu kirim pesanan lewat WhatsApp.',
+  'Merchandise resmi KOMITS 2025. Pilih produk, bayar lewat transfer bank, lalu kirim pesanan lewat WhatsApp.',
 )
 
 export default async function MerchandisePage() {
@@ -26,7 +26,7 @@ export default async function MerchandisePage() {
       <PageStrip title="Merchandise" illustration={<Kios />} />
       <Container className="pt-8 pb-14">
         <p>
-          Merchandise resmi KOMITS 2025. Pilih produk dan jumlahnya, bayar lewat QRIS atau transfer bank, lalu kirim
+          Merchandise resmi KOMITS 2025. Pilih produk dan jumlahnya, bayar lewat transfer bank, lalu kirim
           pesanan beserta bukti transfer lewat WhatsApp panitia.
         </p>
 

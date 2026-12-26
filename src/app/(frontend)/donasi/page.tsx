@@ -52,7 +52,7 @@ export default async function DonasiPage() {
       >
         <p>Donasi dipakai untuk membantu mahasiswa ITS 2025 yang membutuhkan. Pemasukan dan pengeluaran dilaporkan setiap bulan di halaman Laporan Donasi.</p>
 
-        <InfoPembayaran pengaturan={pengaturan} />
+        <InfoPembayaran rekening={pengaturan.rekening} qris={pengaturan.qris} />
 
         {konfirmasiDonasi.length > 0 && (
           <section aria-labelledby="judul-konfirmasi" className="mt-8">

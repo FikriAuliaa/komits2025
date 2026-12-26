@@ -6,14 +6,17 @@ import { berkas, pathBerkas } from '@/lib/media'
 
 const h2 = 'border-b border-garis pb-2 text-[20px] font-bold text-biru'
 
-/** QRIS dan rekening dari Pengaturan Situs; dipakai di halaman Donasi dan checkout Merchandise. */
-export function InfoPembayaran({ pengaturan }: { pengaturan: Awaited<ReturnType<typeof getPengaturan>> }) {
-  const { rekening, qris } = pengaturan
+type Pengaturan = Awaited<ReturnType<typeof getPengaturan>>
+
+/** Tanpa prop qris (checkout Merchandise) hanya rekening yang tampil. */
+export function InfoPembayaran({ rekening, qris }: { rekening: Pengaturan['rekening']; qris?: Pengaturan['qris'] }) {
+  const pakaiQris = qris !== undefined
   const qrisSrc = pathBerkas(qris)
   const qrisFile = berkas(qris)
 
   return (
     <>
+      {pakaiQris && (
       <section aria-labelledby="judul-qris" className="mt-8">
         <h2 id="judul-qris" className={h2}>
           Scan QRIS
@@ -33,6 +36,7 @@ export function InfoPembayaran({ pengaturan }: { pengaturan: Awaited<ReturnType<
           </div>
         )}
       </section>
+      )}
 
       <section aria-labelledby="judul-transfer" className="mt-8">
         <h2 id="judul-transfer" className={h2}>

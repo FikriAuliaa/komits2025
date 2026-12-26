@@ -29,8 +29,8 @@ export default async function KeranjangPage() {
         <Checkout
           produk={produk.map(keProduk)}
           nomorWa={nomorWa}
-          rekening={pengaturan.rekening}
-          pembayaran={<InfoPembayaran pengaturan={pengaturan} />}
+          rekening={pengaturan.rekeningMerchandise}
+          pembayaran={<InfoPembayaran rekening={pengaturan.rekeningMerchandise} />}
         />
       </Container>
     </>

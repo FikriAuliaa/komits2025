@@ -136,9 +136,7 @@ export function Checkout({
       kirim === 'dikirim' ? `Dikirim ke: ${alamat}` : 'Pengambilan: ambil langsung',
       catatan ? `Catatan: ${catatan}` : '',
       '',
-      rekening.nomor
-        ? `Pembayaran lewat QRIS atau transfer ke ${rekening.bank} ${rekening.nomor} a.n. ${rekening.atasNama}.`
-        : 'Pembayaran lewat QRIS.',
+      rekening.nomor ? `Pembayaran lewat transfer ke ${rekening.bank} ${rekening.nomor} a.n. ${rekening.atasNama}.` : '',
       'Bukti transfer saya lampirkan di chat ini.',
     ]
       .filter((b, i, arr) => b !== '' || arr[i - 1] !== '')
@@ -323,7 +321,7 @@ export function Checkout({
             3. Pembayaran
           </h2>
           <p className="mt-4">
-            Bayar <strong className="tabular-nums">{formatRupiah(total)}</strong> lewat QRIS atau transfer bank di bawah ini.
+            Bayar <strong className="tabular-nums">{formatRupiah(total)}</strong> lewat transfer ke rekening di bawah ini.
             {kirim === 'dikirim' && ' Ongkos kirim dibayar setelah dikonfirmasi panitia.'} Simpan bukti transfernya untuk
             dikirim bersama pesanan.
           </p>

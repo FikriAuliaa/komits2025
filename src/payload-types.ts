@@ -281,7 +281,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * Produk merchandise KOMITS 2025. Pembeli memilih produk di website, lalu mengirim pesanan dan bukti transfer lewat WhatsApp panitia. Rekening dan QRIS sama dengan halaman Donasi (Pengaturan Situs).
+ * Produk merchandise KOMITS 2025. Pembeli memilih produk di website, lalu mengirim pesanan dan bukti transfer lewat WhatsApp panitia. Rekening pembayarannya diatur di Pengaturan Situs, bagian Rekening pembayaran merchandise.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "merchandise".
@@ -754,7 +754,7 @@ export interface Tentang {
   createdAt?: string | null;
 }
 /**
- * Kontak resmi, rekening donasi, QRIS, dan tautan yang tampil di seluruh website.
+ * Kontak resmi, rekening donasi dan merchandise, QRIS, dan tautan yang tampil di seluruh website.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pengaturan".
@@ -804,6 +804,20 @@ export interface Pengaturan {
    * Salin dari tombol "Kirim" di Google Form. Contoh: https://forms.gle/...
    */
   googleFormUrl?: string | null;
+  /**
+   * Pembeli merchandise transfer ke rekening ini (tanpa QRIS). Kosongkan untuk memakai rekening donasi.
+   */
+  rekeningMerchandise?: {
+    /**
+     * Contoh: Bank Jago
+     */
+    bank?: string | null;
+    /**
+     * Angka saja, tanpa spasi.
+     */
+    nomor?: string | null;
+    atasNama?: string | null;
+  };
   /**
    * Awali dengan 62. Kosongkan untuk memakai nomor WhatsApp kontak resmi.
    */
@@ -892,6 +906,13 @@ export interface PengaturanSelect<T extends boolean = true> {
         id?: T;
       };
   googleFormUrl?: T;
+  rekeningMerchandise?:
+    | T
+    | {
+        bank?: T;
+        nomor?: T;
+        atasNama?: T;
+      };
   waMerchandise?: T;
   biayaIklan?: T;
   kolomPenerima?:

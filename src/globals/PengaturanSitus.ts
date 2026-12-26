@@ -16,7 +16,7 @@ export const PengaturanSitus: GlobalConfig = {
     hideAPIURL: true,
     preview: () => '/#donasi',
     group: 'Pengaturan',
-    description: 'Kontak resmi, rekening donasi, QRIS, dan tautan yang tampil di seluruh website.',
+    description: 'Kontak resmi, rekening donasi dan merchandise, QRIS, dan tautan yang tampil di seluruh website.',
   },
   access: {
     read: () => true,
@@ -116,6 +116,22 @@ export const PengaturanSitus: GlobalConfig = {
       admin: { description: 'Salin dari tombol "Kirim" di Google Form. Contoh: https://forms.gle/...' },
       validate: (value: unknown) =>
         !value || /^https?:\/\//.test(String(value)) ? true : 'Link harus diawali https://',
+    },
+    {
+      type: 'group',
+      name: 'rekeningMerchandise',
+      label: 'Rekening pembayaran merchandise',
+      admin: { description: 'Pembeli merchandise transfer ke rekening ini (tanpa QRIS). Kosongkan untuk memakai rekening donasi.' },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'bank', type: 'text', label: 'Nama bank', admin: { width: '30%', description: 'Contoh: Bank Jago' } },
+            { name: 'nomor', type: 'text', label: 'Nomor rekening', admin: { width: '35%', description: 'Angka saja, tanpa spasi.' } },
+            { name: 'atasNama', type: 'text', label: 'Atas nama', admin: { width: '35%' } },
+          ],
+        },
+      ],
     },
     {
       name: 'waMerchandise',
