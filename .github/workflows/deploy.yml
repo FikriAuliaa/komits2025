@@ -118,6 +118,8 @@ jobs:
       - name: Tarik image & jalankan ulang
         run: |
           ssh vps "APP_DIR='$APP_DIR' APP_IMAGE='$IMAGE' bash -s" <<'EOF'
+          # Satu blok { }: bash membaca seluruh skrip sebelum menjalankannya, jadi perintah anak tidak bisa memakan sisanya.
+          {
           set -euo pipefail
           cd "$APP_DIR"
           export APP_IMAGE
@@ -126,7 +128,8 @@ jobs:
 
           # Backup sebelum versi baru (migrasi database berjalan saat start). Gagal = deploy dibatalkan.
           if [ -f operasional.env ]; then
-            bin/backup.sh sebelum-deploy
+            # </dev/null: tanpa ini backup ikut membaca stdin dan memakan sisa skrip deploy.
+            bin/backup.sh sebelum-deploy </dev/null
           else
             echo "::warning::Backup otomatis belum dipasang (docs/backup-dan-migrasi.md). Deploy tanpa backup."
           fi
@@ -151,4 +154,5 @@ jobs:
           echo "Aplikasi tidak merespons setelah 90 detik. Log terakhir:"
           docker compose -f docker-compose.prod.yml logs --tail=80 app
           exit 1
+          }
           EOF
