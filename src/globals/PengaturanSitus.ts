@@ -130,5 +130,24 @@ export const PengaturanSitus: GlobalConfig = {
       label: 'Biaya pasang flyer Usaha OTM per bulan',
       admin: { description: 'Contoh: Rp50.000' },
     },
+    {
+      name: 'kolomPenerima',
+      type: 'group',
+      label: 'Kolom yang tampil di daftar Penerima Bantuan',
+      admin: {
+        description: 'Hilangkan centang untuk menyembunyikan kolom itu dari website. Data tetap tersimpan di admin.',
+      },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'fakultas', type: 'checkbox', label: 'Fakultas', defaultValue: true, admin: { width: '25%' } },
+            { name: 'status', type: 'checkbox', label: 'Status', defaultValue: true, admin: { width: '25%' } },
+            { name: 'jenisBantuan', type: 'checkbox', label: 'Jenis bantuan', defaultValue: true, admin: { width: '25%' } },
+            { name: 'keterangan', type: 'checkbox', label: 'Keterangan', defaultValue: true, admin: { width: '25%' } },
+          ],
+        },
+      ],
+    },
   ],
 }

@@ -11,10 +11,12 @@ export function LaporanPenerima({
   ringkasan,
   laporan,
   penerima,
+  kolom,
 }: {
   ringkasan: RingkasanDana
   laporan: Laporan[]
   penerima: Penerima[]
+  kolom: { fakultas: boolean; jenisBantuan: boolean }
 }) {
   return (
     <Container className="flex flex-wrap gap-x-14 gap-y-10 py-14">
@@ -72,8 +74,8 @@ export function LaporanPenerima({
             <LaptopHatiKecil className="w-[52px] flex-none" />
             <div>
               <strong>{p.nama}</strong>
-              {p.fakultas ? ` · ${p.fakultas}` : ''}
-              {poin(p.jenisBantuan)[0] && (
+              {kolom.fakultas && p.fakultas ? ` · ${p.fakultas}` : ''}
+              {kolom.jenisBantuan && poin(p.jenisBantuan)[0] && (
                 <>
                   <br />
                   <span className="text-[14px] text-[#6B7280]">{poin(p.jenisBantuan)[0]}</span>

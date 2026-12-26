@@ -3,15 +3,14 @@ import Image from 'next/image'
 import { Container } from '@/components/layout/Container'
 import { Placeholder } from '@/components/ui/Placeholder'
 import type { Galeri as GaleriDoc } from '@/payload-types'
-import { tanggalPanjang } from '@/lib/format'
 import { berkas, pathBerkas } from '@/lib/media'
 
 // Posisi 4 foto: besar 2x2, kecil, tinggi 1x2, kecil.
 const SLOT = [
-  { cls: 'col-span-2 row-span-2', ph: 'FOTO KEGIATAN', cap: '[Nama kegiatan], [tanggal]', capCls: 'text-[14px]', sizes: '(min-width: 1024px) 564px, 100vw' },
-  { cls: '', ph: 'FOTO', cap: '[Kegiatan]', capCls: 'text-[13px]', sizes: '(min-width: 1024px) 276px, 50vw' },
-  { cls: 'row-span-2', ph: 'FOTO', cap: '[Kegiatan]', capCls: 'text-[13px]', sizes: '(min-width: 1024px) 276px, 50vw' },
-  { cls: '', ph: 'FOTO', cap: '[Kegiatan]', capCls: 'text-[13px]', sizes: '(min-width: 1024px) 276px, 50vw' },
+  { cls: 'col-span-2 row-span-2', ph: 'FOTO KEGIATAN', sizes: '(min-width: 1024px) 564px, 100vw' },
+  { cls: '', ph: 'FOTO', sizes: '(min-width: 1024px) 276px, 50vw' },
+  { cls: 'row-span-2', ph: 'FOTO', sizes: '(min-width: 1024px) 276px, 50vw' },
+  { cls: '', ph: 'FOTO', sizes: '(min-width: 1024px) 276px, 50vw' },
 ]
 
 export function Galeri({ foto, instagramUrl }: { foto: GaleriDoc[]; instagramUrl: string }) {
@@ -30,14 +29,13 @@ export function Galeri({ foto, instagramUrl }: { foto: GaleriDoc[]; instagramUrl
           {SLOT.map((slot, i) => {
             const g = foto[i]
             const src = g ? pathBerkas(g.foto) : null
-            const caption = g ? [g.caption, tanggalPanjang(g.tanggal)].filter(Boolean).join(', ') : slot.cap
             return (
-              <figure key={i} className={`flex flex-col ${slot.cls}`}>
+              <div key={i} className={`flex flex-col ${slot.cls}`}>
                 {src ? (
                   <div className="relative flex-1 overflow-hidden rounded-[4px] bg-garis-2">
                     <Image
                       src={src}
-                      alt={berkas(g!.foto)?.alt || g!.caption}
+                      alt={berkas(g!.foto)?.alt || 'Foto kegiatan KOMITS 2025'}
                       fill
                       sizes={slot.sizes}
                       className="object-cover"
@@ -46,8 +44,7 @@ export function Galeri({ foto, instagramUrl }: { foto: GaleriDoc[]; instagramUrl
                 ) : (
                   <Placeholder className="flex-1 rounded-[4px] text-[11px]">{slot.ph}</Placeholder>
                 )}
-                <figcaption className={`mt-1.5 text-teks-3 ${slot.capCls}`}>{caption}</figcaption>
-              </figure>
+              </div>
             )
           })}
         </div>

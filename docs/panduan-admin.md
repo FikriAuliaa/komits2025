@@ -76,6 +76,9 @@ Angka ini tampil di Beranda dan halaman Laporan Donasi.
 
 Untuk menyembunyikan satu data tanpa menghapusnya, hilangkan centang **Tampilkan di website**.
 
+**Memilih kolom yang tampil** (Fakultas, Status, Jenis bantuan, Keterangan): buka **Pengaturan Situs**, bagian
+**Kolom yang tampil di daftar Penerima Bantuan**, hilangkan centang kolom yang ingin disembunyikan, lalu **Simpan**.
+
 ---
 
 ## 4b. Menambah merchandise
@@ -126,9 +129,8 @@ Beranda menampilkan **4 foto** dengan **Urutan** terkecil. Foto urutan terkecil 
 1. Di menu kiri, pilih **Galeri Kegiatan**.
 2. Tekan **Buat Baru**.
 3. Di **Foto**, tekan **Buat Baru**, pilih foto, lalu **Simpan**.
-4. Isi **Keterangan foto**, contoh: `Penyerahan laptop`. Isi **Tanggal kegiatan** bila ada.
-5. Isi **Urutan**: `1` untuk foto paling besar, lalu `2`, `3`, `4`.
-6. Tekan **Simpan**.
+4. Isi **Urutan**: `1` untuk foto paling besar, lalu `2`, `3`, `4`.
+5. Tekan **Simpan**.
 
 **Mengganti foto lama:** buka fotonya, tekan tanda **×** pada foto, unggah foto baru, lalu **Simpan**.
 Atau hapus fotonya: centang di daftar, lalu tekan **Hapus**.

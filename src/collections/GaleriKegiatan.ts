@@ -9,8 +9,7 @@ export const GaleriKegiatan: CollectionConfig = {
   admin: {
     hideAPIURL: true,
     preview: () => '/',
-    useAsTitle: 'caption',
-    defaultColumns: ['caption', 'tanggal', 'urutan'],
+    defaultColumns: ['foto', 'urutan'],
     group: 'Isi website',
     description:
       'Foto kegiatan di Beranda. Hanya 4 foto dengan urutan terkecil yang tampil; foto urutan 1 tampil paling besar.',
@@ -30,32 +29,11 @@ export const GaleriKegiatan: CollectionConfig = {
       required: true,
     },
     {
-      name: 'caption',
-      type: 'text',
-      label: 'Keterangan foto',
-      required: true,
-      admin: { description: 'Nama kegiatan. Contoh: Penyerahan laptop' },
-    },
-    {
-      type: 'row',
-      fields: [
-        {
-          name: 'tanggal',
-          type: 'date',
-          label: 'Tanggal kegiatan (opsional)',
-          admin: {
-            width: '50%',
-            date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMMM yyyy' },
-          },
-        },
-        {
-          name: 'urutan',
-          type: 'number',
-          label: 'Urutan',
-          defaultValue: 10,
-          admin: { width: '50%', description: 'Angka kecil tampil lebih dulu.' },
-        },
-      ],
+      name: 'urutan',
+      type: 'number',
+      label: 'Urutan',
+      defaultValue: 10,
+      admin: { description: 'Angka kecil tampil lebih dulu.' },
     },
   ],
 }

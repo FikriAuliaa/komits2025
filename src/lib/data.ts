@@ -27,6 +27,12 @@ export const getPengaturan = cache(async () => {
       atasNama: g.rekening?.atasNama ?? '',
     },
     konfirmasiDonasi: g.konfirmasiDonasi ?? [],
+    kolomPenerima: {
+      fakultas: g.kolomPenerima?.fakultas ?? true,
+      status: g.kolomPenerima?.status ?? true,
+      jenisBantuan: g.kolomPenerima?.jenisBantuan ?? true,
+      keterangan: g.kolomPenerima?.keterangan ?? true,
+    },
   } satisfies Pengaturan
 })
 

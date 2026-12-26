@@ -25,6 +25,8 @@ const labelStatus = (v: string) => STATUS_VERIFIKASI.find((s) => s.value === v)?
 
 export default async function PenerimaPage() {
   const [{ docs }, pengaturan, ringkasan] = await Promise.all([getPenerima(), getPengaturan(), getRingkasan()])
+  const kolom = pengaturan.kolomPenerima
+  const jumlahKolom = 2 + Object.values(kolom).filter(Boolean).length
 
   return (
     <>
@@ -49,21 +51,21 @@ export default async function PenerimaPage() {
       >
         <p>Daftar pengajuan bantuan KOMITS 2025 dan hasil verifikasinya. Identitas mahasiswa tidak ditampilkan.</p>
         <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel penerima bantuan">
-          <table className="w-full min-w-[720px] border-collapse text-[15px]">
+          <table className={`w-full border-collapse text-[15px] ${kolom.jenisBantuan || kolom.keterangan ? 'min-w-[720px]' : 'min-w-[480px]'}`}>
             <thead>
               <tr className="bg-biru text-left text-white">
                 <th className={th}>No</th>
                 <th className={th}>Penerima</th>
-                <th className={th}>Fakultas</th>
-                <th className={th}>Status</th>
-                <th className={th}>Jenis bantuan</th>
-                <th className={th}>Keterangan</th>
+                {kolom.fakultas && <th className={th}>Fakultas</th>}
+                {kolom.status && <th className={th}>Status</th>}
+                {kolom.jenisBantuan && <th className={th}>Jenis bantuan</th>}
+                {kolom.keterangan && <th className={th}>Keterangan</th>}
               </tr>
             </thead>
             <tbody>
               {docs.length === 0 && (
                 <tr className="border-b border-garis-2">
-                  <td colSpan={6} className="p-3 text-teks-2">
+                  <td colSpan={jumlahKolom} className="p-3 text-teks-2">
                     Belum ada data penerima.
                   </td>
                 </tr>
@@ -72,16 +74,22 @@ export default async function PenerimaPage() {
                 <tr key={p.id} className="border-b border-garis-2 align-top">
                   <td className="p-3">{i + 1}</td>
                   <td className="p-3 font-semibold whitespace-nowrap">{p.nama}</td>
-                  <td className="p-3">{p.fakultas || '–'}</td>
-                  <td className={`p-3 whitespace-nowrap ${p.status === 'lolos' ? 'font-semibold' : 'text-teks-2'}`}>
-                    {labelStatus(p.status)}
-                  </td>
-                  <td className="p-3">
-                    <Poin teks={p.jenisBantuan} />
-                  </td>
-                  <td className="p-3 text-teks-2">
-                    <Poin teks={p.keterangan} />
-                  </td>
+                  {kolom.fakultas && <td className="p-3">{p.fakultas || '–'}</td>}
+                  {kolom.status && (
+                    <td className={`p-3 whitespace-nowrap ${p.status === 'lolos' ? 'font-semibold' : 'text-teks-2'}`}>
+                      {labelStatus(p.status)}
+                    </td>
+                  )}
+                  {kolom.jenisBantuan && (
+                    <td className="p-3">
+                      <Poin teks={p.jenisBantuan} />
+                    </td>
+                  )}
+                  {kolom.keterangan && (
+                    <td className="p-3 text-teks-2">
+                      <Poin teks={p.keterangan} />
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

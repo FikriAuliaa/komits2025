@@ -18,7 +18,8 @@ export const PenerimaBantuan: CollectionConfig = {
     useAsTitle: 'nama',
     defaultColumns: ['urutan', 'nama', 'fakultas', 'status', 'izinPublikasi'],
     group: 'Isi website',
-    description: 'Jangan tulis nama asli, NIM, atau asal daerah. Pakai sebutan seperti "Mahasiswa 1".',
+    description:
+      'Jangan tulis nama asli, NIM, atau asal daerah. Pakai sebutan seperti "Mahasiswa 1". Kolom yang tampil di website diatur di Pengaturan Situs.',
   },
   access: {
     read: ({ req }) => (req.user ? true : { izinPublikasi: { equals: true } }),

@@ -189,7 +189,7 @@ export interface Dokumen {
   focalY?: number | null;
 }
 /**
- * Jangan tulis nama asli, NIM, atau asal daerah. Pakai sebutan seperti "Mahasiswa 1".
+ * Jangan tulis nama asli, NIM, atau asal daerah. Pakai sebutan seperti "Mahasiswa 1". Kolom yang tampil di website diatur di Pengaturan Situs.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "penerima".
@@ -318,11 +318,6 @@ export interface Merchandise {
 export interface Galeri {
   id: number;
   foto: number | Media;
-  /**
-   * Nama kegiatan. Contoh: Penyerahan laptop
-   */
-  caption: string;
-  tanggal?: string | null;
   /**
    * Angka kecil tampil lebih dulu.
    */
@@ -556,8 +551,6 @@ export interface MerchandiseSelect<T extends boolean = true> {
  */
 export interface GaleriSelect<T extends boolean = true> {
   foto?: T;
-  caption?: T;
-  tanggal?: T;
   urutan?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -789,6 +782,15 @@ export interface Pengaturan {
    * Contoh: Rp50.000
    */
   biayaIklan?: string | null;
+  /**
+   * Hilangkan centang untuk menyembunyikan kolom itu dari website. Data tetap tersimpan di admin.
+   */
+  kolomPenerima?: {
+    fakultas?: boolean | null;
+    status?: boolean | null;
+    jenisBantuan?: boolean | null;
+    keterangan?: boolean | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -862,6 +864,14 @@ export interface PengaturanSelect<T extends boolean = true> {
   googleFormUrl?: T;
   waMerchandise?: T;
   biayaIklan?: T;
+  kolomPenerima?:
+    | T
+    | {
+        fakultas?: T;
+        status?: T;
+        jenisBantuan?: T;
+        keterangan?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

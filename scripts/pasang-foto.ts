@@ -3,7 +3,7 @@
  *
  *   FOTO_UTAMA=/path/a.jpg FOTO_GALERI=/path/b.jpg,/path/c.jpg,... npm run pasang-foto
  *
- * Galeri hanya diisi jika masih kosong. Keterangan foto bisa diubah di admin.
+ * Galeri hanya diisi jika masih kosong.
  */
 import config from '@payload-config'
 import { getPayload } from 'payload'
@@ -29,7 +29,7 @@ if (galeri.length && totalDocs > 0) {
     const media = await unggah(filePath)
     await payload.create({
       collection: 'galeri',
-      data: { foto: media.id, caption: KETERANGAN, urutan: i + 1 },
+      data: { foto: media.id, urutan: i + 1 },
       overrideAccess: true,
     })
   }

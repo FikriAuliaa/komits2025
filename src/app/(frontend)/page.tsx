@@ -27,7 +27,7 @@ export default async function BerandaPage() {
       <Hero data={beranda} />
       <YangKamiLakukan />
       <PitaDonasi pengaturan={pengaturan} />
-      <LaporanPenerima ringkasan={ringkasan} laporan={laporan} penerima={penerima.docs} />
+      <LaporanPenerima ringkasan={ringkasan} laporan={laporan} penerima={penerima.docs} kolom={pengaturan.kolomPenerima} />
       <Galeri foto={galeri} instagramUrl={instagramLink(ig)} />
       <UsahaRingkas usaha={usaha} />
       <ButuhBantuan googleFormUrl={pengaturan.googleFormUrl} instagramUrl={instagramLink(ig)} instagram={ig} />
