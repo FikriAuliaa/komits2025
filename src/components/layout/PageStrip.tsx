@@ -8,9 +8,12 @@ export function PageStrip({
   title,
   illustration,
   lebar = false,
+  induk,
 }: {
   title: string
   illustration: ReactNode
+  /** Halaman di atasnya di breadcrumb, mis. Merchandise untuk halaman detail produk. */
+  induk?: { href: string; label: string }
   /** Ilustrasi lebih lebar (190 px), mis. tiga figur di Tentang Kami. */
   lebar?: boolean
 }) {
@@ -21,7 +24,17 @@ export function PageStrip({
           <nav aria-label="Breadcrumb" className="text-[14px] text-teks-2">
             <Link href="/" className="target-sentuh">
               Beranda
-            </Link> › <span aria-current="page">{title}</span>
+            </Link>{' '}
+            ›{' '}
+            {induk && (
+              <>
+                <Link href={induk.href} className="target-sentuh">
+                  {induk.label}
+                </Link>{' '}
+                ›{' '}
+              </>
+            )}
+            <span aria-current="page">{title}</span>
           </nav>
           <h1 className="mt-1 text-[26px] leading-tight font-bold text-biru sm:text-[30px]">{title}</h1>
         </div>

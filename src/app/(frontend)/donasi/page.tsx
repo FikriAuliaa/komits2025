@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { metaHalaman } from '@/lib/seo'
@@ -7,11 +6,10 @@ import { metaHalaman } from '@/lib/seo'
 import { Celengan } from '@/components/illustrations'
 import { PageStrip } from '@/components/layout/PageStrip'
 import { WithSidebar } from '@/components/layout/WithSidebar'
-import { CopyButton } from '@/components/widget/CopyButton'
+import { InfoPembayaran } from '@/components/widget/InfoPembayaran'
 import { SidebarWidget } from '@/components/widget/SidebarWidget'
 import { getPengaturan, getPenerima, getRingkasan } from '@/lib/data'
 import { formatRupiah, formatWa, tanggalPanjang, waLink } from '@/lib/format'
-import { berkas, pathBerkas } from '@/lib/media'
 
 // Halaman jadi disimpan; dibuat ulang tiap 5 menit atau saat admin menyimpan (lib/revalidasi.ts).
 export const revalidate = 300
@@ -25,9 +23,7 @@ const h2 = 'border-b border-garis pb-2 text-[20px] font-bold text-biru'
 
 export default async function DonasiPage() {
   const [pengaturan, ringkasan, penerima] = await Promise.all([getPengaturan(), getRingkasan(), getPenerima(1)])
-  const { rekening, konfirmasiDonasi, qris } = pengaturan
-  const qrisSrc = pathBerkas(qris)
-  const qrisFile = berkas(qris)
+  const { konfirmasiDonasi } = pengaturan
 
   return (
     <>
@@ -56,42 +52,7 @@ export default async function DonasiPage() {
       >
         <p>Donasi dipakai untuk membantu mahasiswa ITS 2025 yang membutuhkan. Pemasukan dan pengeluaran dilaporkan setiap bulan di halaman Laporan Donasi.</p>
 
-        <section aria-labelledby="judul-qris" className="mt-8">
-          <h2 id="judul-qris" className={h2}>
-            Scan QRIS
-          </h2>
-          {qrisSrc ? (
-            <Image
-              src={qrisSrc}
-              alt={`QRIS ${rekening.atasNama}`}
-              width={qrisFile?.width ?? 360}
-              height={qrisFile?.height ?? 360}
-              sizes="360px"
-              className="mt-4 h-auto w-full max-w-[360px] border border-garis bg-white"
-            />
-          ) : (
-            <div className="mt-4 flex size-[200px] items-center justify-center bg-garis-2 text-center text-[14px] font-semibold text-teks-3">
-              QRIS segera tersedia
-            </div>
-          )}
-        </section>
-
-        <section aria-labelledby="judul-transfer" className="mt-8">
-          <h2 id="judul-transfer" className={h2}>
-            {qrisSrc ? 'Atau transfer bank' : 'Transfer bank'}
-          </h2>
-          <p className="mt-4">
-            <strong>{rekening.bank}</strong> a.n. {rekening.atasNama}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-3">
-            <span className="text-[26px] font-bold text-biru-tua tabular-nums">{rekening.nomor}</span>
-            <CopyButton
-              text={rekening.nomor}
-              label="Salin nomor rekening"
-              className="min-h-11 rounded-sm border border-biru-tua bg-white px-3.5 text-[15px] font-semibold text-biru-tua hover:bg-biru-muda desktop:min-h-9"
-            />
-          </div>
-        </section>
+        <InfoPembayaran pengaturan={pengaturan} />
 
         {konfirmasiDonasi.length > 0 && (
           <section aria-labelledby="judul-konfirmasi" className="mt-8">

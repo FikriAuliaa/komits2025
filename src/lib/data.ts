@@ -100,6 +100,18 @@ export const getMerchandise = cache(async (limit = 200) =>
   ).docs,
 )
 
+/** Satu produk yang tampil; null bila tidak ada atau disembunyikan. */
+export const getProduk = cache(async (id: number) => {
+  const res = await (await getClient()).find({
+    collection: 'merchandise',
+    where: { id: { equals: id } },
+    limit: 1,
+    depth: 1,
+    overrideAccess: false,
+  })
+  return res.docs[0] ?? null
+})
+
 export const getUsaha = cache(async (limit = 200) =>
   (
     await (await getClient()).find({

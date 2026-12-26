@@ -86,13 +86,18 @@ Untuk menyembunyikan satu data tanpa menghapusnya, hilangkan centang **Tampilkan
 Siapkan foto produk, sebaiknya persegi (JPG atau PNG).
 
 1. Di menu kiri, pilih **Merchandise**, lalu tekan **Buat Baru**.
-2. Isi **Nama produk** dan **Harga**, contoh: `Rp85.000`.
-3. Isi **Deskripsi singkat** bila perlu: bahan, ukuran, atau warna.
-4. Di **Foto produk**, tekan **Buat Baru**, pilih foto, lalu **Simpan** di jendela kecil.
-5. Isi **Urutan** (angka kecil tampil lebih dulu), lalu tekan **Simpan**.
+2. Isi **Nama produk** dan **Harga (Rp)**. Harga diisi angka saja, contoh: `85000`.
+3. Isi **Deskripsi**, satu poin per baris: bahan, ukuran, atau cara perawatan.
+4. Di **Foto utama**, tekan **Buat Baru**, pilih foto, lalu **Simpan** di jendela kecil. Foto tambahan (maksimal 5) masuk ke **Foto lain**.
+5. Jika produk punya ukuran atau warna, isi **Nama pilihan** (contoh: `Ukuran`), lalu tambahkan setiap pilihan di **Daftar pilihan** (S, M, L, XL). Pembeli wajib memilih salah satu.
+6. **Stok** boleh dikosongkan. Isi `0` jika barang habis; produk tetap tampil dengan tanda **Stok habis** dan tidak bisa dibeli.
+7. Isi **Urutan** (angka kecil tampil lebih dulu), lalu tekan **Simpan**. Hapus centang **Tampil di website** untuk menyembunyikan produk tanpa menghapusnya.
 
-Pembeli menekan **Pesan via WhatsApp** dan pesannya langsung berisi nama dan harga produk.
-Pesan masuk ke **Nomor WhatsApp pemesanan merchandise** di **Pengaturan Situs**. Jika kosong, ke nomor WhatsApp kontak resmi.
+Pembeli memilih produk, ukuran, dan jumlah, lalu mengisi data di halaman **Keranjang**. QRIS dan rekening di halaman itu sama dengan halaman Donasi.
+Tombol **Kirim pesanan lewat WhatsApp** membuka pesan berisi kode pesanan, daftar barang, total, dan data pembeli. Pembeli melampirkan bukti transfer di chat tersebut.
+Pesan masuk ke **Nomor WhatsApp pemesanan merchandise** di **Pengaturan Situs**. Jika kosong, ke nomor WhatsApp kontak resmi. Ongkos kirim dikonfirmasi panitia lewat chat.
+
+Produk bertanda **[Contoh]** hanya untuk uji tampilan. Hapus sebelum toko dibuka: buka produknya, tekan titik tiga di kanan atas, lalu **Hapus**.
 
 ---
 

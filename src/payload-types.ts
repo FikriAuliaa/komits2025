@@ -281,7 +281,7 @@ export interface Media {
   focalY?: number | null;
 }
 /**
- * Produk merchandise KOMITS 2025. Pembeli memesan lewat WhatsApp panitia.
+ * Produk merchandise KOMITS 2025. Pembeli memilih produk di website, lalu mengirim pesanan dan bukti transfer lewat WhatsApp panitia. Rekening dan QRIS sama dengan halaman Donasi (Pengaturan Situs).
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "merchandise".
@@ -290,17 +290,38 @@ export interface Merchandise {
   id: number;
   nama: string;
   /**
-   * Contoh: Rp85.000
+   * Angka saja, tanpa titik. Contoh: 85000
    */
-  harga: string;
+  harga: number;
   /**
-   * Bahan, ukuran, atau warna yang tersedia.
+   * Bahan, ukuran, warna, dan keterangan lain. Satu baris satu poin.
    */
   deskripsi?: string | null;
   /**
-   * Sebaiknya foto persegi.
+   * Foto persegi tampil paling rapi.
    */
-  foto?: (number | null) | Media;
+  foto: number | Media;
+  /**
+   * Tampil di halaman detail produk. Maksimal 5 foto.
+   */
+  fotoLain?: (number | Media)[] | null;
+  /**
+   * Contoh: Ukuran, atau Warna.
+   */
+  namaPilihan?: string | null;
+  /**
+   * Contoh: S, M, L, XL. Kosongkan bila tidak ada pilihan.
+   */
+  pilihan?:
+    | {
+        nama: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Isi 0 bila habis. Kosongkan bila tidak dibatasi.
+   */
+  stok?: number | null;
   tampil?: boolean | null;
   /**
    * Angka kecil tampil lebih dulu.
@@ -540,6 +561,15 @@ export interface MerchandiseSelect<T extends boolean = true> {
   harga?: T;
   deskripsi?: T;
   foto?: T;
+  fotoLain?: T;
+  namaPilihan?: T;
+  pilihan?:
+    | T
+    | {
+        nama?: T;
+        id?: T;
+      };
+  stok?: T;
   tampil?: T;
   urutan?: T;
   updatedAt?: T;

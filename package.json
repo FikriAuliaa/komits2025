@@ -19,6 +19,7 @@
     "import-legacy": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/import-legacy.ts",
     "isi-penerima": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/isi-penerima.ts",
     "pasang-qris": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/pasang-qris.ts",
+    "merchandise-contoh": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/isi-merchandise-contoh.ts",
     "pasang-foto": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/pasang-foto.ts"
   },
   "dependencies": {
