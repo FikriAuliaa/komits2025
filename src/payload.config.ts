@@ -13,6 +13,7 @@ import { Laporan } from './collections/Laporan'
 import { Media } from './collections/Media'
 import { PenerimaBantuan } from './collections/PenerimaBantuan'
 import { Pengurus } from './collections/Pengurus'
+import { Pesanan } from './collections/Pesanan'
 import { Merchandise } from './collections/Merchandise'
 import { UsahaOtm } from './collections/UsahaOtm'
 import { Users } from './collections/Users'
@@ -57,6 +58,7 @@ export default buildConfig({
   },
   collections: [
     ...[Laporan, PenerimaBantuan, UsahaOtm, Merchandise, GaleriKegiatan, Pengurus, Media, Dokumen].map(denganRevalidasi),
+    Pesanan,
     Users,
   ],
   globals: [RingkasanDana, Beranda, TentangKami, PengaturanSitus].map(globalDenganRevalidasi),

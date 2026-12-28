@@ -44,7 +44,7 @@ export async function Footer() {
       </Container>
       <div className="border-t border-[#334155]">
         <Container>
-          <p className="py-3.5 text-[13px] text-[#94A3B8]">© 2025–2026 KOMITS 2025</p>
+          <p className="py-3.5 text-[13px] text-[#94A3B8]">© KOMITS 2025</p>
         </Container>
       </div>
     </footer>

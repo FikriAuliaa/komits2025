@@ -1,6 +1,8 @@
-import type { GlobalConfig } from 'payload'
+import type { FieldAccess, GlobalConfig } from 'payload'
 
 import { isLoggedIn } from '../access'
+
+const sudahLogin: FieldAccess = ({ req }) => Boolean(req.user)
 
 const validasiWa = (value: unknown) => {
   if (!value) return true
@@ -132,6 +134,21 @@ export const PengaturanSitus: GlobalConfig = {
           ],
         },
       ],
+    },
+    {
+      name: 'sheetLaporanUrl',
+      type: 'text',
+      label: 'Link Apps Script laporan merchandise (Google Sheet)',
+      // Link ini bisa menulis ke Sheet, jadi tidak ikut terbaca publik.
+      access: { read: sudahLogin },
+      admin: {
+        description:
+          'Setiap pesanan merchandise otomatis dicatat ke Google Sheet lewat link ini. Cara membuatnya ada di panduan admin. Diawali https://script.google.com/',
+      },
+      validate: (value: unknown) =>
+        !value || String(value).trim().startsWith('https://script.google.com/')
+          ? true
+          : 'Link harus diawali https://script.google.com/',
     },
     {
       name: 'waMerchandise',

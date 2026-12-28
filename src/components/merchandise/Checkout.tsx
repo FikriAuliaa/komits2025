@@ -7,6 +7,7 @@ import { type FormEvent, type ReactNode, useId, useState } from 'react'
 import { Placeholder } from '@/components/ui/Placeholder'
 import { formatRupiah, waLink } from '@/lib/format'
 import { habis, type Produk } from '@/lib/merchandise'
+import { simpanPesanan } from '@/app/(frontend)/merchandise/keranjang/aksi'
 
 import { hapusDariKeranjang, kosongkanKeranjang, MAKS_JUMLAH, ubahJumlah, useKeranjang } from './keranjang'
 import { PengaturJumlah } from './PengaturJumlah'
@@ -143,6 +144,16 @@ export function Checkout({
       .join('\n')
 
     const url = waLink(nomorWa, pesan)
+    // Tidak ditunggu: WhatsApp harus dibuka langsung dari klik agar tidak diblokir browser.
+    simpanPesanan({
+      kode,
+      nama,
+      whatsapp: wa,
+      pengiriman: kirim,
+      alamat,
+      catatan,
+      barang: valid.map((b) => ({ id: b.p.id, pilihan: b.it.pilihan, jumlah: b.it.jumlah })),
+    }).catch(() => {})
     window.open(url, '_blank', 'noopener,noreferrer')
     setTerkirim({ kode, url })
     window.scrollTo({ top: 0 })
@@ -354,7 +365,7 @@ export function Checkout({
             Kirim pesanan lewat WhatsApp
           </button>
           <p className="mt-3 text-[14px] text-teks-2">
-            Pesanan dan bukti transfer dikirim ke WhatsApp panitia. Data Anda tidak disimpan di website.
+            Pesanan dan bukti transfer dikirim ke WhatsApp panitia. Data pesanan dicatat panitia hanya untuk mengurus pesanan ini.
           </p>
         </div>
       </aside>

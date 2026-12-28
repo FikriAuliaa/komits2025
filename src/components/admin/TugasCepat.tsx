@@ -20,13 +20,14 @@ export async function TugasCepat({ payload, user }: ServerProps) {
     { judul: 'Tambah penerima bantuan', ket: 'Pakai sebutan seperti "Mahasiswa 1", tanpa nama asli.', href: `${admin}/collections/penerima/create` },
     { judul: 'Tambah usaha OTM', ket: 'Nama usaha, nomor WhatsApp, dan flyer.', href: `${admin}/collections/usaha/create` },
     { judul: 'Tambah merchandise', ket: 'Nama, harga, dan foto produk.', href: `${admin}/collections/merchandise/create` },
-    { judul: 'Foto galeri kegiatan', ket: 'Beranda menampilkan 4 foto dengan urutan terkecil.', href: `${admin}/collections/galeri` },
+    { judul: 'Foto galeri kegiatan', ket: 'Halaman Tentang Kami menampilkan 4 foto dengan urutan terkecil.', href: `${admin}/collections/galeri` },
     { judul: 'Rekening, QRIS, dan kontak', ket: 'Juga link Google Form dan biaya pasang flyer.', href: `${admin}/globals/pengaturan` },
   ]
 
   const kosong: Tugas[] = []
   if (!pengaturan.qris) kosong.push({ judul: 'Gambar QRIS', ket: 'Website menampilkan "QRIS segera tersedia".', href: `${admin}/globals/pengaturan` })
   if (!pengaturan.googleFormUrl) kosong.push({ judul: 'Link Google Form pengajuan bantuan', ket: 'Website menampilkan "Formulir segera dibuka".', href: `${admin}/globals/pengaturan` })
+  if (!pengaturan.sheetLaporanUrl) kosong.push({ judul: 'Link laporan Google Sheet merchandise', ket: 'Pesanan tetap tercatat di admin, tapi belum masuk ke Sheet.', href: `${admin}/globals/pengaturan` })
   if (!pengaturan.biayaIklan) kosong.push({ judul: 'Biaya pasang flyer per bulan', ket: 'Halaman Usaha OTM menampilkan "Rp[...]".', href: `${admin}/globals/pengaturan` })
   if (!beranda.fotoUtama) kosong.push({ judul: 'Foto utama Beranda', ket: 'Beranda menampilkan kotak abu "FOTO UTAMA".', href: `${admin}/globals/beranda` })
   if (galeri.totalDocs < 4) kosong.push({ judul: `Foto galeri (${galeri.totalDocs} dari 4)`, ket: 'Slot yang kosong tampil sebagai kotak abu "FOTO".', href: `${admin}/collections/galeri/create` })

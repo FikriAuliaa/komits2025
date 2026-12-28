@@ -4,10 +4,11 @@ import { metaHalaman } from '@/lib/seo'
 
 import { TigaFigurBintang } from '@/components/illustrations'
 import { PageStrip } from '@/components/layout/PageStrip'
+import { Galeri } from '@/components/tentang/Galeri'
 import { WithSidebar } from '@/components/layout/WithSidebar'
 import { DonasiBox } from '@/components/widget/DonasiBox'
 import { SidebarWidget } from '@/components/widget/SidebarWidget'
-import { getPengaturan, getPengurus, getTentang } from '@/lib/data'
+import { getGaleri, getPengaturan, getPengurus, getTentang } from '@/lib/data'
 import { formatWa, instagramLink, waLink } from '@/lib/format'
 
 // Halaman jadi disimpan; dibuat ulang tiap 5 menit atau saat admin menyimpan (lib/revalidasi.ts).
@@ -15,20 +16,26 @@ export const revalidate = 300
 
 export const metadata: Metadata = metaHalaman(
   'Tentang Kami',
-  'Latar belakang, visi, misi, struktur pengurus, dan kontak resmi KOMITS 2025.',
+  'Latar belakang, visi, misi, struktur pengurus, galeri kegiatan, dan kontak resmi KOMITS 2025.',
 )
 
 const BAGIAN = [
   { id: 'latar', label: 'Latar belakang' },
   { id: 'visi', label: 'Visi dan misi' },
   { id: 'pengurus', label: 'Struktur pengurus' },
+  { id: 'galeri', label: 'Galeri kegiatan' },
   { id: 'kontak', label: 'Kontak resmi' },
 ]
 
 const h2 = 'scroll-mt-4 border-b border-garis pb-2 text-[20px] font-bold text-biru'
 
 export default async function TentangPage() {
-  const [tentang, pengurus, { kontak }] = await Promise.all([getTentang(), getPengurus(), getPengaturan()])
+  const [tentang, pengurus, { kontak }, galeri] = await Promise.all([
+    getTentang(),
+    getPengurus(),
+    getPengaturan(),
+    getGaleri(4),
+  ])
   const ig = kontak.instagram.replace(/^@/, '')
 
   return (
@@ -73,7 +80,12 @@ export default async function TentangPage() {
         <h2 id="pengurus" className={`mt-8 ${h2}`}>
           Struktur pengurus
         </h2>
-        <div className="mt-3 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel struktur pengurus">
+        <div
+          className="mt-3 overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Tabel struktur pengurus"
+        >
           <table className="w-full min-w-[480px] border-collapse text-[15px]">
             <tbody>
               {pengurus.map((p) => (
@@ -88,6 +100,8 @@ export default async function TentangPage() {
           </table>
         </div>
 
+        <Galeri foto={galeri} instagramUrl={instagramLink(ig)} judulCls={h2} />
+
         <h2 id="kontak" className={`mt-8 ${h2}`}>
           Kontak resmi
         </h2>
@@ -98,7 +112,9 @@ export default async function TentangPage() {
                 WhatsApp
               </th>
               <td>
-                <a href={waLink(kontak.whatsapp)} className="target-sentuh">{formatWa(kontak.whatsapp)}</a>
+                <a href={waLink(kontak.whatsapp)} className="target-sentuh">
+                  {formatWa(kontak.whatsapp)}
+                </a>
               </td>
             </tr>
             <tr>
@@ -106,7 +122,9 @@ export default async function TentangPage() {
                 Email
               </th>
               <td>
-                <a href={`mailto:${kontak.email}`} className="target-sentuh">{kontak.email}</a>
+                <a href={`mailto:${kontak.email}`} className="target-sentuh">
+                  {kontak.email}
+                </a>
               </td>
             </tr>
             <tr>
@@ -114,7 +132,9 @@ export default async function TentangPage() {
                 Instagram
               </th>
               <td>
-                <a href={instagramLink(ig)} className="target-sentuh">@{ig}</a>
+                <a href={instagramLink(ig)} className="target-sentuh">
+                  @{ig}
+                </a>
               </td>
             </tr>
           </tbody>

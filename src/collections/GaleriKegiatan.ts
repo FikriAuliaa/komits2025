@@ -8,11 +8,11 @@ export const GaleriKegiatan: CollectionConfig = {
   defaultSort: 'urutan',
   admin: {
     hideAPIURL: true,
-    preview: () => '/',
+    preview: () => '/tentang#galeri',
     defaultColumns: ['foto', 'urutan'],
     group: 'Isi website',
     description:
-      'Foto kegiatan di Beranda. Hanya 4 foto dengan urutan terkecil yang tampil; foto urutan 1 tampil paling besar.',
+      'Foto kegiatan di halaman Tentang Kami. Hanya 4 foto dengan urutan terkecil yang tampil; foto urutan 1 tampil paling besar.',
   },
   access: {
     read: () => true,

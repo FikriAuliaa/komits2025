@@ -50,7 +50,7 @@ export function Header() {
             {MENU.map((item) => {
               const aktif = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href)
               return (
-                <li key={item.href}>
+                <li key={item.href} className={item.anak ? 'group relative' : undefined}>
                   <Link
                     href={item.href}
                     aria-current={aktif ? 'page' : undefined}
@@ -60,6 +60,22 @@ export function Header() {
                   >
                     {item.label}
                   </Link>
+                  {item.anak && (
+                    // Mobile: selalu tampil menjorok. Desktop: muncul saat disorot atau difokus keyboard.
+                    <ul className="m-0 list-none p-0 md:invisible md:absolute md:top-full md:left-0 md:z-30 md:min-w-[220px] md:border md:border-garis md:bg-white md:py-1 md:opacity-0 md:shadow-[0_6px_16px_rgba(15,23,42,0.12)] md:group-hover:visible md:group-hover:opacity-100 md:group-focus-within:visible md:group-focus-within:opacity-100">
+                      {item.anak.map((a) => (
+                        <li key={a.href}>
+                          <Link
+                            href={a.href}
+                            onClick={() => setBukaDi(null)}
+                            className="block py-3 pr-4 pl-8 text-[15px] text-white no-underline hover:bg-biru-tua hover:text-white md:px-4 md:py-2.5 md:font-semibold md:text-biru md:hover:bg-biru-muda md:hover:text-biru-tua"
+                          >
+                            {a.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               )
             })}

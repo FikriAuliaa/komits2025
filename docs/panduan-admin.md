@@ -101,6 +101,35 @@ Produk bertanda **[Contoh]** hanya untuk uji tampilan. Hapus sebelum toko dibuka
 
 ---
 
+## 4c. Pesanan merchandise dan laporan Google Sheet
+
+Setiap kali pembeli menekan **Kirim pesanan lewat WhatsApp**, pesanannya tercatat di menu **Pesanan Merchandise**: kode, data pembeli, barang, dan total. Harga dihitung ulang dari data produk, bukan dari browser pembeli.
+
+**Mengurus pesanan:**
+
+1. Cocokkan **Kode pesanan** di chat WhatsApp dengan daftar di **Pesanan Merchandise**.
+2. Setelah transfer diterima, ubah **Status** menjadi **Lunas**. Setelah barang diterima pembeli, ubah ke **Selesai**. Pesanan yang tidak jadi diubah ke **Batal**.
+3. Isi **Catatan panitia** bila perlu (ongkos kirim, nomor resi), lalu tekan **Simpan**.
+
+Pesanan yang dibuka pembeli tapi tidak dikirim di WhatsApp tetap tercatat dengan status **Baru**. Ubah ke **Batal** jika tidak ada chat masuk.
+
+**Memasang laporan Google Sheet (sekali saja):**
+
+Lakukan dengan akun Google **komits2025@gmail.com**.
+
+1. Buka [sheets.new](https://sheets.new) dan beri nama, misalnya `Laporan Pesanan Merchandise KOMITS 2025`.
+2. Pilih menu **Ekstensi** > **Apps Script**. Hapus semua isi editor, tempel isi berkas `docs/laporan-merchandise/Kode.gs`, lalu tekan ikon **Simpan**.
+3. Tekan **Terapkan** > **Deployment baru**. Di ikon roda gigi pilih **Aplikasi web**.
+4. Isi **Jalankan sebagai**: `Saya (komits2025@gmail.com)`, dan **Yang memiliki akses**: `Siapa saja`. Tekan **Terapkan**.
+5. Google meminta izin. Tekan **Izinkan akses**, pilih akun komits2025@gmail.com. Jika muncul "Google belum memverifikasi aplikasi ini", tekan **Lanjutan**, lalu **Buka ... (tidak aman)**, lalu **Izinkan**. Skrip ini hanya bisa menulis ke Sheet tersebut.
+6. Salin **URL aplikasi web** (diawali `https://script.google.com/macros/s/` dan diakhiri `/exec`).
+7. Di admin website, buka **Pengaturan Situs**, tempel ke **Link Apps Script laporan merchandise**, lalu **Simpan**.
+
+Mulai saat itu, setiap pesanan baru dan setiap perubahan status masuk ke tab **Pesanan** di Sheet. Pesanan yang tercatat sebelum Sheet dipasang masuk setelah dibuka lalu ditekan **Simpan** sekali.
+Jangan menyebarkan link aplikasi web itu; siapa pun yang memegangnya bisa menulis ke Sheet. Jika link bocor, buat deployment baru lalu ganti link di Pengaturan Situs.
+
+---
+
 ## 5. Menambah usaha OTM
 
 Siapkan gambar flyer usaha (JPG atau PNG).
@@ -127,7 +156,7 @@ Untuk menampilkannya lagi, centang kembali **Aktif**.
 
 ## 6. Mengganti foto galeri kegiatan
 
-Beranda menampilkan **4 foto** dengan **Urutan** terkecil. Foto urutan terkecil tampil paling besar.
+Halaman **Tentang Kami** menampilkan **4 foto** dengan **Urutan** terkecil. Foto urutan terkecil tampil paling besar.
 
 **Menambah foto:**
 
@@ -164,6 +193,7 @@ Semua ada di satu tempat:
    - **Nomor konfirmasi donasi**: tekan **Tambah Nomor** untuk menambah orang; tekan ikon titik tiga lalu **Hapus** untuk menghapus.
    - **Link Google Form pengajuan bantuan**: tempel link dari Google Form (diawali `https://`). Tombolnya ada di halaman Pengajuan Bantuan.
    - **Nomor WhatsApp pemesanan merchandise** (opsional): diawali `62`.
+   - **Link Apps Script laporan merchandise**: lihat bagian 4c.
    - **Biaya pasang flyer Usaha OTM per bulan**: contoh `Rp50.000`.
 3. Tekan **Simpan**.
 
@@ -191,6 +221,7 @@ isi kata sandi baru, lalu **Simpan**.
 - **Struktur Pengurus** (menu kiri): satu baris per jabatan. Di kolom **Nama**, tulis satu nama per baris.
   **Urutan** menentukan posisi di tabel (angka kecil di atas).
 - **Tentang Kami** (menu kiri): latar belakang, visi, dan misi.
+- **Galeri Kegiatan** (menu kiri): 4 foto di bagian Galeri kegiatan halaman Tentang Kami (lihat bagian 6).
 
 ### Mengubah tulisan Tentang Kami
 

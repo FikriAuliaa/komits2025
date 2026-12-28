@@ -75,6 +75,7 @@ export interface Config {
     pengurus: Pengurus;
     media: Media;
     dokumen: Dokumen;
+    pesanan: Pesanan;
     users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -91,6 +92,7 @@ export interface Config {
     pengurus: PengurusSelect<false> | PengurusSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     dokumen: DokumenSelect<false> | DokumenSelect<true>;
+    pesanan: PesananSelect<false> | PesananSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -331,7 +333,7 @@ export interface Merchandise {
   createdAt: string;
 }
 /**
- * Foto kegiatan di Beranda. Hanya 4 foto dengan urutan terkecil yang tampil; foto urutan 1 tampil paling besar.
+ * Foto kegiatan di halaman Tentang Kami. Hanya 4 foto dengan urutan terkecil yang tampil; foto urutan 1 tampil paling besar.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "galeri".
@@ -366,6 +368,38 @@ export interface Pengurus {
    * Angka kecil tampil lebih atas.
    */
   urutan?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Tercatat otomatis saat pembeli menekan "Kirim pesanan lewat WhatsApp". Cocokkan kode dengan chat WhatsApp, lalu ubah status. Setiap perubahan ikut tercatat di Google Sheet laporan (lihat Pengaturan Situs).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pesanan".
+ */
+export interface Pesanan {
+  id: number;
+  kode: string;
+  status: 'baru' | 'lunas' | 'selesai' | 'batal';
+  total: number;
+  nama: string;
+  whatsapp: string;
+  pengiriman: 'dikirim' | 'ambil';
+  alamat?: string | null;
+  catatan?: string | null;
+  barang?:
+    | {
+        nama: string;
+        pilihan?: string | null;
+        jumlah: number;
+        harga: number;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Mis. ongkos kirim, nomor resi. Ikut tercatat di Google Sheet.
+   */
+  catatanPanitia?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -460,6 +494,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'dokumen';
         value: number | Dokumen;
+      } | null)
+    | ({
+        relationTo: 'pesanan';
+        value: number | Pesanan;
       } | null)
     | ({
         relationTo: 'users';
@@ -632,6 +670,32 @@ export interface DokumenSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pesanan_select".
+ */
+export interface PesananSelect<T extends boolean = true> {
+  kode?: T;
+  status?: T;
+  total?: T;
+  nama?: T;
+  whatsapp?: T;
+  pengiriman?: T;
+  alamat?: T;
+  catatan?: T;
+  barang?:
+    | T
+    | {
+        nama?: T;
+        pilihan?: T;
+        jumlah?: T;
+        harga?: T;
+        id?: T;
+      };
+  catatanPanitia?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -819,6 +883,10 @@ export interface Pengaturan {
     atasNama?: string | null;
   };
   /**
+   * Setiap pesanan merchandise otomatis dicatat ke Google Sheet lewat link ini. Cara membuatnya ada di panduan admin. Diawali https://script.google.com/
+   */
+  sheetLaporanUrl?: string | null;
+  /**
    * Awali dengan 62. Kosongkan untuk memakai nomor WhatsApp kontak resmi.
    */
   waMerchandise?: string | null;
@@ -913,6 +981,7 @@ export interface PengaturanSelect<T extends boolean = true> {
         nomor?: T;
         atasNama?: T;
       };
+  sheetLaporanUrl?: T;
   waMerchandise?: T;
   biayaIklan?: T;
   kolomPenerima?:
