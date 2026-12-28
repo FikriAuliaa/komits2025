@@ -115,17 +115,17 @@ Pesanan yang dibuka pembeli tapi tidak dikirim di WhatsApp tetap tercatat dengan
 
 **Memasang laporan Google Sheet (sekali saja):**
 
-Lakukan dengan akun Google **komits2025@gmail.com**.
+Bisa memakai akun Google panitia mana pun. Sheet dan laporannya tersimpan di akun itu.
 
 1. Buka [sheets.new](https://sheets.new) dan beri nama, misalnya `Laporan Pesanan Merchandise KOMITS 2025`.
 2. Pilih menu **Ekstensi** > **Apps Script**. Hapus semua isi editor, tempel isi berkas `docs/laporan-merchandise/Kode.gs`, lalu tekan ikon **Simpan**.
 3. Tekan **Terapkan** > **Deployment baru**. Di ikon roda gigi pilih **Aplikasi web**.
-4. Isi **Jalankan sebagai**: `Saya (komits2025@gmail.com)`, dan **Yang memiliki akses**: `Siapa saja`. Tekan **Terapkan**.
-5. Google meminta izin. Tekan **Izinkan akses**, pilih akun komits2025@gmail.com. Jika muncul "Google belum memverifikasi aplikasi ini", tekan **Lanjutan**, lalu **Buka ... (tidak aman)**, lalu **Izinkan**. Skrip ini hanya bisa menulis ke Sheet tersebut.
+4. Isi **Jalankan sebagai**: `Saya` (akun yang sedang dipakai), dan **Yang memiliki akses**: `Siapa saja`. Tekan **Terapkan**.
+5. Google meminta izin. Tekan **Izinkan akses**, pilih akun yang sama. Jika muncul "Google belum memverifikasi aplikasi ini", tekan **Lanjutan**, lalu **Buka ... (tidak aman)**, lalu **Izinkan**. Skrip ini hanya bisa menulis ke Sheet tersebut.
 6. Salin **URL aplikasi web** (diawali `https://script.google.com/macros/s/` dan diakhiri `/exec`).
 7. Di admin website, buka **Pengaturan Situs**, tempel ke **Link Apps Script laporan merchandise**, lalu **Simpan**.
 
-Mulai saat itu, setiap pesanan baru dan setiap perubahan status masuk ke tab **Pesanan** di Sheet. Pesanan yang tercatat sebelum Sheet dipasang masuk setelah dibuka lalu ditekan **Simpan** sekali.
+Mulai saat itu, setiap pesanan baru dan setiap perubahan status masuk ke tab **Pesanan** di Sheet. Satu baris per barang: kode, tanggal, data pembeli (nama, WhatsApp, pengiriman, alamat, catatan), produk, pilihan, jumlah, harga, subtotal, total pesanan, status, dan catatan panitia. Pesanan yang tercatat sebelum Sheet dipasang masuk setelah dibuka lalu ditekan **Simpan** sekali.
 Jangan menyebarkan link aplikasi web itu; siapa pun yang memegangnya bisa menulis ke Sheet. Jika link bocor, buat deployment baru lalu ganti link di Pengaturan Situs.
 
 ---

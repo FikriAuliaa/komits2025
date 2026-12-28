@@ -34,9 +34,6 @@ const tanggal = (iso: string) =>
   new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'short', timeStyle: 'short' }).format(new Date(iso))
 
 export function kirimKeSheet(payload: Payload, p: Pesanan) {
-  const barang = (p.barang ?? [])
-    .map((b) => `${b.nama}${b.pilihan ? ` (${b.pilihan})` : ''} x${b.jumlah}`)
-    .join('\n')
   return kirim(payload, {
     aksi: 'simpan',
     baris: {
@@ -46,11 +43,10 @@ export function kirimKeSheet(payload: Payload, p: Pesanan) {
       whatsapp: p.whatsapp,
       pengiriman: p.pengiriman === 'dikirim' ? 'Dikirim' : 'Ambil langsung',
       alamat: p.alamat ?? '',
-      barang,
-      jumlahBarang: (p.barang ?? []).reduce((s, b) => s + b.jumlah, 0),
+      catatan: p.catatan ?? '',
+      barang: (p.barang ?? []).map((b) => ({ nama: b.nama, pilihan: b.pilihan ?? '', jumlah: b.jumlah, harga: b.harga })),
       total: p.total,
       status: STATUS[p.status],
-      catatan: p.catatan ?? '',
       catatanPanitia: p.catatanPanitia ?? '',
     },
   })
